@@ -5,54 +5,710 @@
     "schemaVersion": "1.0.0",
     "modules": {
       "flights": false,
-      "overview": false,
-      "itinerary": false,
+      "overview": true,
+      "itinerary": true,
       "todo": false,
       "driving": false,
-      "ledger": false
+      "ledger": true
     },
     "language": "zh-CN",
     "persistence": {
-      "mode": "local"
+      "mode": "d1",
+      "apiBase": "/api/trip",
+      "sharedCollections": [
+        "bills",
+        "travelers"
+      ]
     }
   },
   "metadata": {
-    "tripId": "unconfigured",
-    "title": "旅行计划",
+    "tripId": "xuyuanpoxian-dayang-20270116",
+    "title": "许愿坡县大太阳",
     "language": "zh-CN",
     "assets": {}
   },
   "trip": {
-    "status": "uninitialized",
-    "startDate": null,
-    "endDate": null,
-    "dayCount": 0,
-    "nightCountAway": 0,
-    "countries": [],
-    "primaryDestinationCountries": [],
-    "citiesAndAreas": [],
-    "routeSummary": "",
-    "groupSize": null
+    "status": "draft",
+    "startDate": "2027-01-16",
+    "endDate": "2027-01-19",
+    "dayCount": 4,
+    "nightCountAway": 3,
+    "countries": [
+      "SG"
+    ],
+    "primaryDestinationCountries": [
+      "SG"
+    ],
+    "citiesAndAreas": [
+      "新加坡",
+      "滨海湾",
+      "甘榜格南",
+      "圣淘沙",
+      "樟宜机场"
+    ],
+    "routeSummary": "新加坡四天三晚：滨海湾、城市漫游、环球影城与圣淘沙、星耀樟宜"
   },
-  "flightJourneys": [],
-  "flights": [],
-  "accommodations": [],
-  "groundTransport": {
-    "rentalCar": null,
-    "rentalChecklist": [],
-    "drivingNotes": [],
-    "drivingReferenceLinks": [],
-    "plannedRoadLegs": [],
-    "publicTransitAndRail": []
+  "days": [
+    {
+      "day": 1,
+      "date": "2027-01-16",
+      "title": "滨海湾·城市初见",
+      "locations": [
+        "hotel-royal-queens",
+        "merlion-park",
+        "esplanade",
+        "raffles-city",
+        "hotel-royal-queens",
+        "gardens-bay",
+        "supertree",
+        "marina-bay-sands"
+      ],
+      "schedule": [
+        {
+          "id": "d1-1",
+          "time": "07:00—09:00",
+          "type": "transfer",
+          "text": "樟宜机场落地 → 新加坡皇后酒店。香港组05:40、杭州组06:20抵达，四人会合后入境进城；先寄存4个约20寸行李箱，并询问是否可提前入住。交通：4人＋4件登机箱，打车前先确认车型行李空间。"
+        },
+        {
+          "id": "d1-2",
+          "time": "09:00—10:00",
+          "type": "restaurant",
+          "text": "早餐、简单整理。在酒店附近吃早餐、休息并整理随身物品。"
+        },
+        {
+          "id": "d1-3",
+          "time": "10:00—11:30",
+          "type": "attraction",
+          "text": "鱼尾狮公园 → 滨海艺术中心外观及岸边。鱼尾狮是新加坡代表性地标，适合拍摄鱼尾狮、金沙与城市天际线同框；滨海艺术中心因外形像榴莲而得名，沿滨水步道走一小段即可。提醒：户外注意防晒补水，拍照时留意人流与湿滑地面。导航：Merlion Park；Esplanade Theatres on the Bay。交通：从酒店可步行或短程打车，按当天天气和体力决定。"
+        },
+        {
+          "id": "d1-4",
+          "time": "11:30—14:30",
+          "type": "restaurant",
+          "text": "莱佛士城午餐、逛商场、喝咖啡休息。室内餐饮、商店和咖啡馆较集中，适合作为夜航抵达后的缓冲休息点。提醒：这一段留宽松，不必安排购物任务；若酒店提前有房，优先回酒店休息。导航：Raffles City Shopping Centre。交通：从滨海艺术中心步行约10—15分钟，或短程打车。"
+        },
+        {
+          "id": "d1-5",
+          "time": "15:00—16:15",
+          "type": "check-in",
+          "text": "皇后酒店入住、洗澡、休息。夜航后保留补觉时间。酒店标准入住时间15:00，提前入住以酒店确认为准。导航：Hotel Royal Queens Singapore。"
+        },
+        {
+          "id": "d1-6",
+          "time": "16:45—19:00左右",
+          "type": "attraction",
+          "text": "花穹＋云雾林。花穹展示地中海及半干旱气候植物与主题花卉；云雾林以室内瀑布、垂直绿植山体和空中步道为亮点。建议购买 Flower Dome＋Cloud Forest 双馆组合，注意不要误买 Floral Fantasy。馆内较凉，可带薄外套；云雾林瀑布附近有水雾，注意手机防潮。导航：Bayfront MRT Station Exit B / Gardens by the Bay Flower Dome。交通：从酒店建议打车前往，避免换乘耗时。"
+        },
+        {
+          "id": "d1-7",
+          "time": "19:45",
+          "type": "attraction",
+          "text": "超级树灯光秀。巨型树状垂直花园随音乐呈现灯光变化，地面观赏通常免费。建议提前10—15分钟到场找位置；OCBC空中走道需另购票。导航：Supertree Grove。交通：从温室步行前往。"
+        },
+        {
+          "id": "d1-8",
+          "time": "20:30左右",
+          "type": "restaurant",
+          "text": "滨海湾金沙购物中心晚餐。可选 Rasapura Masters 食阁（B2层），多种新加坡及亚洲风味适合四人各自选择。晚间热门档口可能排队；第一天较累，吃完简单逛逛即可回酒店。导航：Rasapura Masters / The Shoppes at Marina Bay Sands。交通：从超级树步行或按现场指示前往。"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "date": "2027-01-17",
+      "title": "城市漫游·老城与河岸",
+      "locations": [
+        "hotel-royal-queens",
+        "kampong-glam",
+        "national-gallery",
+        "fort-canning-tree",
+        "old-hill-street",
+        "clarke-quay",
+        "chinatown"
+      ],
+      "schedule": [
+        {
+          "id": "d2-1",
+          "time": "09:00",
+          "type": "restaurant",
+          "text": "酒店早餐后出发，前往甘榜格南。"
+        },
+        {
+          "id": "d2-2",
+          "time": "10:00",
+          "type": "attraction",
+          "text": "甘榜格南、哈芝巷。甘榜格南是马来文化与穆斯林文化历史街区，苏丹回教堂金色穹顶是地标；哈芝巷以彩色墙绘、涂鸦、独立小店和咖啡馆闻名。建议先看苏丹回教堂外观，再逛哈芝巷。进入清真寺需遵守着装要求，礼拜时段部分区域可能限制游客。导航：Sultan Mosque。交通：从酒店打车或搭地铁至Bugis后步行。"
+        },
+        {
+          "id": "d2-3",
+          "time": "11:30",
+          "type": "restaurant",
+          "text": "Zam Zam 午餐。老牌印度穆斯林餐馆，招牌有印度煎饼 Murtabak 和印度香饭 Biryani，适合多人分享。午餐时段可能排队，点餐留意份量与肉类馅料。"
+        },
+        {
+          "id": "d2-4",
+          "time": "13:00—15:00",
+          "type": "attraction",
+          "text": "新加坡国家美术馆。由前最高法院和旧政府大厦改造而成，建筑连廊、玻璃穹顶和东南亚艺术收藏是亮点。建议入馆先看导览图，挑选感兴趣展区；门票、特展及开放时间出发前核对。导航：National Gallery Singapore。交通：从甘榜格南建议打车或搭地铁至City Hall后步行。"
+        },
+        {
+          "id": "d2-5",
+          "time": "约15:30",
+          "type": "attraction",
+          "text": "福康宁公园树洞。热门取景点是从螺旋楼梯底部向上仰拍，树木和自然光形成圆形画框效果。导航必须选 Fort Canning Tree Tunnel，位于Dhoby Ghaut／Penang Road一侧；热门时段可能排队，台阶较窄注意脚下。"
+        },
+        {
+          "id": "d2-6",
+          "time": "约16:15",
+          "type": "attraction",
+          "text": "旧禧街警察局。以整栋建筑排列的彩色窗框外墙闻名，主要看外立面，停留约10—15分钟即可。导航：Old Hill Street Police Station，140 Hill Street。不要站到车道或阻碍人行道。"
+        },
+        {
+          "id": "d2-7",
+          "time": "约16:45",
+          "type": "attraction",
+          "text": "克拉码头。新加坡河畔的彩色仓库式建筑、餐厅与游船码头构成滨水街区，适合傍晚散步。若只散步无需门票；河上游船需另查班次。导航：Clarke Quay。交通：从旧禧街步行前往。"
+        },
+        {
+          "id": "d2-8",
+          "time": "18:00",
+          "type": "attraction",
+          "text": "牛车水、晚餐。华人历史街区，宝塔街周边有传统店屋、佛牙寺与特色小吃。建议以宝塔街为起点，按体力选择周边街巷；寺庙内注意着装礼仪。导航：Chinatown MRT Station Exit A / Pagoda Street。晚餐可选 Chinatown Point 的 Song Fa 肉骨茶。交通：克拉码头至牛车水可步行或乘地铁。"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "date": "2027-01-18",
+      "title": "环球影城·圣淘沙夜游",
+      "locations": [
+        "hotel-royal-queens",
+        "vivocity",
+        "uss",
+        "weave",
+        "siloso",
+        "sensoryscape",
+        "taan-iza"
+      ],
+      "schedule": [
+        {
+          "id": "d3-1",
+          "time": "08:35",
+          "type": "transfer",
+          "text": "酒店出发前往圣淘沙。百胜→多美歌→港湾，VivoCity三楼Lobby L搭圣淘沙捷运至名胜世界，约09:15—09:20到园区；入岛捷运标准费用S$4，出岛免费。"
+        },
+        {
+          "id": "d3-2",
+          "time": "10:00—17:00",
+          "type": "attraction",
+          "text": "新加坡环球影城。按逆时针路线游玩：科幻城市→古埃及→失落的世界→遥远王国→小黄人乐园→纽约区→好莱坞。完整项目、刺激程度、餐饮与备选项目另见环球影城页面。提前核对开园、项目维护及演出场次；园区步行较多，穿舒适鞋并补水。"
+        },
+        {
+          "id": "d3-3",
+          "time": "17:15—18:30",
+          "type": "restaurant",
+          "text": "马锦记晚餐，WEAVE商场B1 #B1-207。推荐鱼头配油条煲、黑松露滑蛋、啫啫板栗南瓜、孜然辣子鸡；四人约S$110—150，以现场菜单为准。导航：WEAVE Sentosa。"
+        },
+        {
+          "id": "d3-4",
+          "time": "18:30—19:30",
+          "type": "attraction",
+          "text": "西乐索海滩。圣淘沙较热闹的海岸，适合散步、拍照和看日落；日落受天气影响。海边注意保管手机，雷雨时离开开阔沙滩。导航：Siloso Beach。交通：名胜世界站搭免费捷运至海滩站，再步行。"
+        },
+        {
+          "id": "d3-5",
+          "time": "19:35—20:05",
+          "type": "attraction",
+          "text": "心之音（Sentosa Sensoryscape）。融合植物、声音、灯光和互动装置的感官步道，夜间部分区域有灯光体验。导航：Glow Garden。灯光时段可能调整，注意台阶并预留离岛时间。"
+        },
+        {
+          "id": "d3-6",
+          "time": "20:10",
+          "type": "transfer",
+          "text": "结束心之音后前往武吉士 TAAN IZA-BAR。建议直接打车，预留约20—30分钟车程，不再增加其他景点。"
+        },
+        {
+          "id": "d3-7",
+          "time": "21:10—21:30",
+          "type": "restaurant",
+          "text": "TAAN IZA-BAR（已预约）。预约时间21:30，建议21:10—21:15抵达。地址：1 Liang Seah Street, #01-03/04, Singapore 189022（Bugis）。到店报预约信息。导航：TAAN IZA-BAR, 1 Liang Seah Street。"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "date": "2027-01-19",
+      "title": "星耀樟宜·返程",
+      "locations": [
+        "hotel-royal-queens",
+        "jewel",
+        "rain-vortex",
+        "changi-t1"
+      ],
+      "schedule": [
+        {
+          "id": "d4-1",
+          "time": "08:15",
+          "type": "transfer",
+          "text": "酒店早餐、退房，带齐随身行李打车前往樟宜机场。4人＋4个约20寸登机箱，叫车前确认车型行李空间。"
+        },
+        {
+          "id": "d4-2",
+          "time": "约09:00",
+          "type": "attraction",
+          "text": "星耀樟宜森林谷。多层室内绿植步道与机场商业空间相连，森林谷公共区域免费开放。先确认行李寄存点；T1与Jewel直接相连，其他航站楼按机场连桥/接驳指引前往。"
+        },
+        {
+          "id": "d4-3",
+          "time": "10:00",
+          "type": "attraction",
+          "text": "雨漩涡（HSBC Rain Vortex）。室内高空瀑布，是星耀樟宜代表性景观；运行时间可能调整，以现场公告为准。拍照注意水雾与通道秩序。"
+        },
+        {
+          "id": "d4-4",
+          "time": "约11:00",
+          "type": "transfer",
+          "text": "前往T1出发大厅。两组均从T1起飞，按航司要求办理乘机手续、出境和候机；全程不托运仍需完成乘机手续。"
+        },
+        {
+          "id": "d4-5",
+          "time": "14:35 / 14:50",
+          "type": "flight",
+          "text": "分组返程：珠海组14:35起飞，经重庆中转，1月20日00:15抵达珠海；杭州组14:50直飞，20:15抵达杭州。请以最终登机牌为准。"
+        }
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "hotel-royal-queens",
+      "name": "新加坡皇后酒店",
+      "nameZh": "新加坡皇后酒店"
+    },
+    {
+      "id": "merlion-park",
+      "name": "鱼尾狮公园",
+      "nameZh": "鱼尾狮公园"
+    },
+    {
+      "id": "esplanade",
+      "name": "滨海艺术中心",
+      "nameZh": "滨海艺术中心"
+    },
+    {
+      "id": "raffles-city",
+      "name": "莱佛士城",
+      "nameZh": "莱佛士城"
+    },
+    {
+      "id": "gardens-bay",
+      "name": "滨海湾花园·花穹/云雾林",
+      "nameZh": "滨海湾花园·花穹/云雾林"
+    },
+    {
+      "id": "supertree",
+      "name": "超级树丛",
+      "nameZh": "超级树丛"
+    },
+    {
+      "id": "marina-bay-sands",
+      "name": "滨海湾金沙购物中心",
+      "nameZh": "滨海湾金沙购物中心"
+    },
+    {
+      "id": "kampong-glam",
+      "name": "甘榜格南·苏丹回教堂/哈芝巷",
+      "nameZh": "甘榜格南·苏丹回教堂/哈芝巷"
+    },
+    {
+      "id": "national-gallery",
+      "name": "新加坡国家美术馆",
+      "nameZh": "新加坡国家美术馆"
+    },
+    {
+      "id": "fort-canning-tree",
+      "name": "福康宁树洞",
+      "nameZh": "福康宁树洞"
+    },
+    {
+      "id": "old-hill-street",
+      "name": "旧禧街警察局",
+      "nameZh": "旧禧街警察局"
+    },
+    {
+      "id": "clarke-quay",
+      "name": "克拉码头",
+      "nameZh": "克拉码头"
+    },
+    {
+      "id": "chinatown",
+      "name": "牛车水·宝塔街",
+      "nameZh": "牛车水·宝塔街"
+    },
+    {
+      "id": "vivocity",
+      "name": "VivoCity·圣淘沙捷运入口",
+      "nameZh": "VivoCity·圣淘沙捷运入口"
+    },
+    {
+      "id": "uss",
+      "name": "新加坡环球影城",
+      "nameZh": "新加坡环球影城"
+    },
+    {
+      "id": "weave",
+      "name": "WEAVE·马锦记",
+      "nameZh": "WEAVE·马锦记"
+    },
+    {
+      "id": "siloso",
+      "name": "西乐索海滩",
+      "nameZh": "西乐索海滩"
+    },
+    {
+      "id": "sensoryscape",
+      "name": "心之音·光苑入口",
+      "nameZh": "心之音·光苑入口"
+    },
+    {
+      "id": "taan-iza",
+      "name": "TAAN IZA-BAR",
+      "nameZh": "TAAN IZA-BAR"
+    },
+    {
+      "id": "jewel",
+      "name": "星耀樟宜·森林谷",
+      "nameZh": "星耀樟宜·森林谷"
+    },
+    {
+      "id": "rain-vortex",
+      "name": "星耀樟宜·雨漩涡",
+      "nameZh": "星耀樟宜·雨漩涡"
+    },
+    {
+      "id": "changi-t1",
+      "name": "樟宜机场T1",
+      "nameZh": "樟宜机场T1"
+    }
+  ],
+  "map": {
+    "schemaVersion": "1.0-lite",
+    "mapMode": "template-auto",
+    "templateId": "auto",
+    "defaultRegionId": "singapore",
+    "region": {
+      "id": "singapore",
+      "label": "新加坡",
+      "countryCode": "SG"
+    },
+    "regions": [
+      {
+        "id": "singapore",
+        "label": "新加坡",
+        "countryCode": "SG"
+      }
+    ],
+    "places": [
+      {
+        "id": "hotel-royal-queens",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2966,
+          "lng": 103.8525
+        }
+      },
+      {
+        "id": "merlion-park",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2868,
+          "lng": 103.8545
+        }
+      },
+      {
+        "id": "esplanade",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2898,
+          "lng": 103.8556
+        }
+      },
+      {
+        "id": "raffles-city",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2936,
+          "lng": 103.853
+        }
+      },
+      {
+        "id": "gardens-bay",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2816,
+          "lng": 103.8636
+        }
+      },
+      {
+        "id": "supertree",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2815,
+          "lng": 103.864
+        }
+      },
+      {
+        "id": "marina-bay-sands",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2859,
+          "lng": 103.8591
+        }
+      },
+      {
+        "id": "kampong-glam",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.3024,
+          "lng": 103.8585
+        }
+      },
+      {
+        "id": "national-gallery",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2906,
+          "lng": 103.8515
+        }
+      },
+      {
+        "id": "fort-canning-tree",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2948,
+          "lng": 103.8444
+        }
+      },
+      {
+        "id": "old-hill-street",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2906,
+          "lng": 103.8505
+        }
+      },
+      {
+        "id": "clarke-quay",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.29,
+          "lng": 103.8465
+        }
+      },
+      {
+        "id": "chinatown",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2838,
+          "lng": 103.8448
+        }
+      },
+      {
+        "id": "vivocity",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2644,
+          "lng": 103.8223
+        }
+      },
+      {
+        "id": "uss",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.254,
+          "lng": 103.8238
+        }
+      },
+      {
+        "id": "weave",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2555,
+          "lng": 103.823
+        }
+      },
+      {
+        "id": "siloso",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.253,
+          "lng": 103.812
+        }
+      },
+      {
+        "id": "sensoryscape",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.2548,
+          "lng": 103.8205
+        }
+      },
+      {
+        "id": "taan-iza",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.3002,
+          "lng": 103.855
+        }
+      },
+      {
+        "id": "jewel",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.3602,
+          "lng": 103.9897
+        }
+      },
+      {
+        "id": "rain-vortex",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.3602,
+          "lng": 103.9897
+        }
+      },
+      {
+        "id": "changi-t1",
+        "countryCode": "SG",
+        "geo": {
+          "lat": 1.3644,
+          "lng": 103.9915
+        }
+      }
+    ],
+    "routes": [
+      {
+        "day": 1,
+        "placeIds": [
+          "hotel-royal-queens",
+          "merlion-park",
+          "esplanade",
+          "raffles-city",
+          "hotel-royal-queens",
+          "gardens-bay",
+          "supertree",
+          "marina-bay-sands"
+        ]
+      },
+      {
+        "day": 2,
+        "placeIds": [
+          "hotel-royal-queens",
+          "kampong-glam",
+          "national-gallery",
+          "fort-canning-tree",
+          "old-hill-street",
+          "clarke-quay",
+          "chinatown"
+        ]
+      },
+      {
+        "day": 3,
+        "placeIds": [
+          "hotel-royal-queens",
+          "vivocity",
+          "uss",
+          "weave",
+          "siloso",
+          "sensoryscape",
+          "taan-iza"
+        ]
+      },
+      {
+        "day": 4,
+        "placeIds": [
+          "hotel-royal-queens",
+          "jewel",
+          "rain-vortex",
+          "changi-t1"
+        ]
+      }
+    ],
+    "dailyRoutes": [
+      {
+        "day": 1,
+        "placeIds": [
+          "hotel-royal-queens",
+          "merlion-park",
+          "esplanade",
+          "raffles-city",
+          "hotel-royal-queens",
+          "gardens-bay",
+          "supertree",
+          "marina-bay-sands"
+        ]
+      },
+      {
+        "day": 2,
+        "placeIds": [
+          "hotel-royal-queens",
+          "kampong-glam",
+          "national-gallery",
+          "fort-canning-tree",
+          "old-hill-street",
+          "clarke-quay",
+          "chinatown"
+        ]
+      },
+      {
+        "day": 3,
+        "placeIds": [
+          "hotel-royal-queens",
+          "vivocity",
+          "uss",
+          "weave",
+          "siloso",
+          "sensoryscape",
+          "taan-iza"
+        ]
+      },
+      {
+        "day": 4,
+        "placeIds": [
+          "hotel-royal-queens",
+          "jewel",
+          "rain-vortex",
+          "changi-t1"
+        ]
+      }
+    ]
   },
-  "days": [],
-  "places": [],
-  "restaurants": [],
-  "bookingsAndTickets": [],
+  "accommodations": [
+    {
+      "id": "royal-queens",
+      "name": "新加坡皇后酒店",
+      "checkIn": "2027-01-16",
+      "checkOut": "2027-01-19",
+      "address": "12 Queen Street, Singapore"
+    }
+  ],
   "ticketPlanning": {
     "statusStorage": "local",
-    "statusStorageNote": "门票状态默认只保存在当前浏览器。",
-    "items": []
+    "items": [
+      {
+        "id": "gardens-double",
+        "day": 1,
+        "name": "花穹＋云雾林双馆票",
+        "requirement": "建议提前购买，确认日期与入场规则"
+      },
+      {
+        "id": "uss-ticket",
+        "day": 3,
+        "name": "新加坡环球影城门票",
+        "requirement": "提前购买并确认入园日期；优速通另行确认"
+      }
+    ]
   },
   "preTrip": {
     "packingItems": [],
@@ -61,36 +717,13 @@
   },
   "mapLinks": {
     "providedGoogleMapsLinks": [],
-    "note": "",
+    "note": "每日行程内使用具体地点导航。",
     "cityLevelNavigationDisabled": false,
-    "navigationPolicy": {
-      "noNavigationTypes": [
-        "flight",
-        "note",
-        "rest"
-      ],
-      "selfNavigationTypes": [
-        "drive",
-        "return",
-        "transfer",
-        "check-in",
-        "check-out",
-        "restaurant",
-        "attraction",
-        "walk",
-        "hike"
-      ]
-    },
     "navigationPlaces": []
   },
-  "issuesAndUncertainties": [],
-  "map": {
-    "schemaVersion": "1.0-lite",
-    "mapMode": "template-auto",
-    "templateId": "auto",
-    "disclaimer": "本图仅表达地点的相对方位与路线顺序，不代表真实比例或精确地理边界。",
-    "places": [],
-    "routes": [],
-    "dailyRoutes": []
-  }
+  "issuesAndUncertainties": [
+    "16日两组航班：香港组01:40—05:40抵达；杭州组01:20—06:20抵达。具体航站楼以最终登机牌为准。",
+    "19日返程：珠海组14:35起飞经重庆中转，杭州组14:50直飞；请以最终电子客票/登机牌核对。",
+    "TAAN IZA-BAR预约21:30，建议21:10—21:15抵达；地址1 Liang Seah Street, #01-03/04, Singapore 189022。"
+  ]
 }
