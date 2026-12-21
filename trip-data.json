@@ -16,8 +16,7 @@
       "mode": "d1",
       "apiBase": "/api/trip",
       "sharedCollections": [
-        "bills",
-        "travelers"
+        "ledger"
       ]
     }
   },
