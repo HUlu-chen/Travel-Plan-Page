@@ -1,148 +1,679 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f3f6f2">
-  <meta name="format-detection" content="telephone=no">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>AI 旅行网页模板</title>
-  <link rel="stylesheet" href="styles.css?v=20260910-3">
-  <link rel="stylesheet" href="ledger.css?v=20260910-2">
-  <script src="runtime-storage.js?v=20260910-2" defer></script>
-  <script src="overview-map.js?v=20260910-2" defer></script>
-  <script src="route-ui.js?v=20260910-2" defer></script>
-  <script src="app.js?v=20260910-4" defer></script>
-  <script src="ticket-pdf-preview.js?v=20260910-2" defer></script>
-  <script src="ledger.js?v=20260910-3" defer></script>
-  <script src="site-navigation.js?v=20260910-2" defer></script>
-</head>
-<body>
-  <a class="skip-link" id="skip-link" href="#main">跳到主要内容</a>
-  <header class="topbar" id="topbar">
-    <a class="wordmark" id="wordmark" href="#top" aria-label="返回顶部"></a>
-    <nav class="primary-navigation" aria-label="主要模块">
-      <details class="travel-navigation" id="travel-navigation" hidden>
-        <summary id="travel-navigation-trigger">旅行信息</summary>
-        <div class="travel-navigation-menu" role="menu" aria-label="旅行信息栏目">
-          <a href="#flights" role="menuitem" data-module="flights" hidden>航班</a>
-          <a href="#route" role="menuitem" data-module="overview" hidden>路线</a>
-          <a href="#itinerary" role="menuitem" data-module="itinerary" hidden>行程</a>
-          <a href="#drive" role="menuitem" data-module="driving" hidden>自驾</a>
-          <a href="#prep" role="menuitem" data-module="todo" hidden>Todo</a>
-        </div>
-      </details>
-      <a class="primary-navigation__ledger" id="ledger-navigation-link" href="#ledger" data-module="ledger" hidden>记账</a>
-    </nav>
-  </header>
+<html lang="zh-CN"><head><meta name="robots" content="noindex,nofollow,noarchive"/><meta name="referrer" content="no-referrer"/><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#fbf5ef" name="theme-color"/><title>许愿坡县大太阳｜新加坡旅行</title><style>
+:root{--bg:#fbf5ef;--paper:#fffdf9;--pink:#d78d9b;--rose:#b86b7b;--ink:#4d403d;--muted:#8d7d77;--line:#eadbd4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}header{padding:25px 17px 18px;background:linear-gradient(140deg,#f2dfe0,#fbefe5);border-radius:0 0 24px 24px}.ey{font-size:10px;letter-spacing:2px;color:var(--rose)}h1{font:32px Georgia,"Songti SC",serif;margin:7px 0}.sub,.muted{font-size:12px;color:var(--muted)}.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.pill{background:#fff9f4;border-radius:20px;padding:5px 9px;font-size:11px}nav{position:sticky;top:0;background:#fbf5efed;display:flex;gap:6px;padding:9px;z-index:4;overflow:auto}nav button{border:0;border-radius:18px;padding:8px 13px;background:#f0e4df;color:#806d68;white-space:nowrap}nav .on{background:var(--rose);color:white}main{max-width:720px;margin:auto;padding:8px 12px 60px}.tab{display:none}.tab.on{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0}h2{font:23px Georgia,"Songti SC",serif;margin:3px 0}.date{font-size:11px;color:var(--rose);font-weight:bold}.route{font-size:12px;color:#816b65;margin:8px 0}.map{width:100%;border-radius:12px;background:#f2eee7;border:1px solid var(--line)}.map .water{fill:#dce9e7}.map .road{stroke:white;stroke-width:7;fill:none}.map .path{stroke:#d47d8c;stroke-width:3.5;fill:none;stroke-linecap:round}.map .dot{fill:white;stroke:#bd6d7d;stroke-width:3}.map .n{font:bold 10px Arial;fill:#a75e70;text-anchor:middle;dominant-baseline:middle}.map text{font:10px Arial,"PingFang SC";fill:#6d5c57}.legend{font-size:10px;color:var(--muted);margin:5px 0 10px}.row{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid #f0e6e1}.row:last-child{border:0}.time{font-size:11px;color:var(--rose);font-weight:bold}.row b{font-size:13px}.row p{margin:2px 0;color:var(--muted);font-size:11px}.link{display:inline-block;background:#f8e9e8;color:var(--rose);border-radius:16px;padding:4px 9px;font-size:10px;text-decoration:none;margin:3px 3px 0 0}.note{background:#fbefeb;border-left:3px solid var(--pink);padding:9px 11px;border-radius:8px;font-size:11px;margin-top:9px}.tag{background:#f4e4e2;color:#a35e6d;border-radius:4px;padding:2px 5px;font-size:10px}.item{padding:8px 0;border-bottom:1px solid #f0e6e1;font-size:12px}.item:last-child{border:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#fbf0ec;padding:10px;border-radius:12px}.mini strong{display:block;font-size:18px;color:var(--rose)}input,select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font-size:12px}.form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.wide{grid-column:1/-1}button.add{background:var(--rose);color:white;border:0;border-radius:18px;padding:9px 13px}.exp{display:flex;justify-content:space-between;border-bottom:1px solid #eee2dc;padding:8px 0;font-size:12px}.subnav{display:flex;gap:6px;position:sticky;top:48px;z-index:3;padding:7px 0;background:#fbf5efed}.subnav button{border:1px solid #eadbd4;background:#fffaf6;color:#9a7375;border-radius:16px;padding:6px 12px;font-size:11px}.subnav button.on{background:#d78d9b;color:white;border-color:#d78d9b}.people{display:flex;flex-wrap:wrap;gap:7px}.people label{display:flex;align-items:center;gap:5px;background:#fbf0ec;border-radius:16px;padding:6px 9px;font-size:11px}.people input{width:auto;accent-color:#b86b7b}footer{text-align:center;color:#a48e86;font-size:10px;padding:20px}
 
-  <main id="main" data-site-view="travel">
-    <section class="hero" id="top" aria-labelledby="trip-title">
-      <div class="hero__eyebrow" id="trip-eyebrow"></div>
-      <h1 id="trip-title">正在载入旅程</h1>
-      <p class="hero__date" id="trip-date"></p>
-    </section>
+.transport{margin-top:6px;padding:7px 9px;border-radius:8px;background:#f4eee8;color:#76645e;font-size:11px;line-height:1.5}
+.original-uss-section h2,.original-uss-section h3{color:#b86b7b}
+.original-uss-section .slot{padding:9px 0;border-bottom:1px solid #f0e6e1}
+.original-uss-section .time{color:#b86b7b;font-weight:700;font-size:12px}
+.original-uss-section table{width:100%;border-collapse:collapse;font-size:11px;display:block;overflow-x:auto}
+.original-uss-section td,.original-uss-section th{border:1px solid #eadbd4;padding:7px;text-align:left}
+.original-uss-section a{color:#b86b7b}
+.original-uss-section img{max-width:100%;height:auto}
+.original-uss-section .map-shell,.original-uss-section .map-figure{max-width:100%;overflow:hidden}
+.original-uss-section .street-map{width:100%;height:auto;object-fit:contain}
 
-    <section class="section flights-section" id="flights" aria-labelledby="flights-title" data-module="flights" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">BOARDING</p>
-          <h2 id="flights-title">航班行程</h2>
-        </div>
-        <p class="section-index" id="flight-index" aria-live="polite">1 / 3</p>
-      </div>
-      <div class="flight-carousel" id="flight-carousel" aria-label="航班卡片，可左右滑动"></div>
-      <div class="carousel-dots" id="flight-dots" aria-hidden="true"></div>
-    </section>
+/* V5：交通提示视觉优化 */
+.daycard .row{align-items:start}
+.daycard .row>.transport{
+  grid-column:2;
+  margin:1px 0 9px;
+  padding:9px 11px 9px 36px;
+  position:relative;
+  border:1px solid #efdcd9;
+  border-radius:11px;
+  background:linear-gradient(110deg,#fbefec 0%,#faf4ed 100%);
+  color:#725c58;
+  font-size:11px;
+  line-height:1.65;
+}
+.daycard .row>.transport:before{
+  content:"交通";
+  position:absolute;left:9px;top:10px;
+  width:21px;height:21px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  background:#d98f9b;color:#fff;font-size:9px;font-weight:700;
+  writing-mode:vertical-rl;letter-spacing:1px;
+}
+.daycard .row>.transport strong{color:#a45f6e}
+@media(max-width:480px){
+ .daycard .row{grid-template-columns:66px minmax(0,1fr);gap:7px}
+ .daycard .row>.transport{grid-column:1/-1;margin:2px 0 8px 73px}
+}
 
-    <section class="section route-section" id="route" aria-labelledby="route-title" data-module="overview" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">THE WHOLE JOURNEY</p>
-          <h2 id="route-title">本次旅程</h2>
-        </div>
-        <span class="soft-label" id="route-day-count"></span>
-      </div>
-      <div id="route-explorer"></div>
-      <p class="route-caption">路线为行程示意，实际驾驶和步行请使用当天的 Google Maps 导航。</p>
-    </section>
+.daycard .row{align-items:start}
+.daycard .row>.transport{grid-column:2;margin:2px 0 10px;padding:8px 11px;border-left:3px solid #d99aa3;border-radius:0 9px 9px 0;background:#fbf1ed;color:#745f59;font-size:11px;line-height:1.65}
+.daycard .row>.transport:before{content:none!important;display:none!important}
+.real-map{height:280px;border-radius:13px;border:1px solid #eadbd4;z-index:1}
+.map-number{width:25px;height:25px;border-radius:50%;background:#c97888;border:2px solid #fff;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #46332b55}
+.map-hotel{background:#6e9185}
+.leaflet-popup-content{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-size:12px;line-height:1.5}
+#uss .original-uss-section{padding:16px;margin-top:13px}
+#uss .section-heading{margin:3px 0 12px}
+#uss .section-heading h2{font-size:21px;margin:0}
+#uss .section-heading .hint,#uss .hint{font-size:11px;color:#927e77;margin:3px 0 0}
+#uss .timetable{list-style:none;margin:0;padding:0}
+#uss .slot{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid #f0e5df}
+#uss .slot:last-child{border-bottom:0}
+#uss .slot>.time{margin:2px 0 0;background:#f8e9e7;color:#a75f70;border-radius:8px;padding:7px 5px;text-align:center;height:max-content;font-size:11px;line-height:1.4}
+#uss .slot>div>h3{font-size:15px;margin:0 0 8px;color:#76534f}
+#uss .project-list{margin:0;padding:0;display:grid;gap:7px}
+#uss .project-row{display:block;padding:9px 10px;background:#fcf6f1;border:1px solid #f1e5df;border-radius:10px}
+#uss .project-row dt{font-size:12px;font-weight:700;color:#51423e;line-height:1.6}
+#uss .project-row dd{margin:3px 0 0;color:#82716b;font-size:11px;line-height:1.6}
+#uss .lunch-options{border-collapse:separate;border-spacing:0;width:100%;font-size:11px;display:block;overflow-x:auto}
+#uss .lunch-options th,#uss .lunch-options td{padding:8px;border-bottom:1px solid #eee2dc;text-align:left;vertical-align:top}
+#uss .lunch-options thead th{background:#f6e8e5;color:#855d60;white-space:nowrap}
+#uss .lunch-options tbody tr:nth-child(even){background:#fcf7f3}
+#uss .note-list{padding-left:18px}
+#uss .note-list li{padding:7px 0;color:#685650;font-size:12px;line-height:1.65}
+#uss .note-list li p{margin:4px 0}
+#uss .checklist label{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0e6e1;font-size:12px}
+#uss .checklist input{width:auto;margin-top:3px;accent-color:#bd7885}
+@media(max-width:480px){.real-map{height:245px}#uss .slot{grid-template-columns:74px minmax(0,1fr);gap:8px}#uss .slot>.time{font-size:10px;padding:6px 3px}#uss .original-uss-section{padding:13px}}
 
-    <section class="section itinerary-section" id="itinerary" aria-labelledby="itinerary-title" data-module="itinerary" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">DAY BY DAY</p>
-          <h2 id="itinerary-title">每日行程</h2>
-        </div>
-        <span class="soft-label" id="day-count"></span>
-      </div>
-      <div class="timeline" id="timeline"></div>
-    </section>
+.static-route-map{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;border:1px solid #eadbd4;border-radius:13px;background:#f7f1eb}
+.static-route-fallback{border:1px solid #eadbd4;border-radius:13px;background:#fffaf5;padding:14px}
+.static-route-fallback p{font-size:10px;color:#9b8981;margin:10px 0 0}
+.route-flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;font-size:11px;color:#755b57}
+.route-flow span{background:#f5e6e3;border:1px solid #efd9d6;border-radius:18px;padding:7px 10px}
+.route-flow span.hotel{background:#e7f0eb;border-color:#d5e4dc;color:#557868}
+.route-flow b{color:#c77d8c}
 
-    <section class="section drive-section" id="drive" aria-labelledby="drive-title" data-module="driving" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">ON THE ROAD</p>
-          <h2 id="drive-title">自驾信息</h2>
-        </div>
-        <span class="soft-label" id="rental-provider-label">RENTAL</span>
-      </div>
-      <div id="rental-card"></div>
-      <div class="accordion-stack" id="drive-notes"></div>
-    </section>
+/* 环球影城内部子页面导航 */
+.uss-subnav{position:sticky;top:52px;z-index:3;display:flex;gap:7px;padding:9px 0 11px;background:#fbf5efed;backdrop-filter:blur(10px);overflow-x:auto}
+.uss-subnav button{flex:1;min-width:max-content;border:1px solid #eadbd4;border-radius:18px;padding:9px 15px;background:#f3e8e3;color:#806d68;font-size:12px}
+.uss-subnav button.active{background:#b86b7b;border-color:#b86b7b;color:#fff}
+.uss-panel[hidden]{display:none!important}
+.uss-panel{animation:ussFade .18s ease}
+@keyframes ussFade{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:none}}
+#uss .section-heading{margin:2px 0 12px}
+#uss .section-heading .hint{margin:0;color:#927e77;font-size:11px}
 
-    <section class="section prep-section" id="prep" aria-labelledby="prep-title" data-module="todo" hidden>
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">BEFORE WE GO</p>
-          <h2 id="prep-title">旅行前准备</h2>
-        </div>
-        <span class="soft-label" id="todo-progress">0 / 0</span>
-      </div>
-      <form class="todo-form" id="todo-form">
-        <input id="todo-input" type="text" maxlength="80" placeholder="添加一项准备事项" aria-label="准备事项">
-        <button type="submit">添加</button>
-      </form>
-      <div class="todo-list" id="todo-list"></div>
-    </section>
+/* TAAN IZA-BAR 独立信息卡：时间列与内容列分离 */
+.daycard .bar-row{align-items:start}
+.daycard .bar-row .bar-card{
+  grid-column:2;min-width:0;
+  padding:12px 13px;
+  background:linear-gradient(135deg,#fffaf6 0%,#fbefec 100%);
+  border:1px solid #efdcd7;
+  border-radius:13px;
+}
+.daycard .bar-heading{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.daycard .bar-heading b{font-size:15px;color:#79535a;letter-spacing:.2px}
+.daycard .bar-heading .tag{white-space:nowrap}
+.daycard .bar-card p{font-size:11px;line-height:1.65;color:#75625d;margin:5px 0}
+.daycard .bar-card .bar-address{color:#8b7771}
+.daycard .bar-card .bar-reminder{margin-top:9px;padding:7px 9px;background:#fff8f3;border-radius:8px;color:#8a6a63;font-size:10px}
+@media(max-width:480px){
+ .daycard .bar-row{grid-template-columns:66px minmax(0,1fr);gap:7px}
+ .daycard .bar-row .bar-card{grid-column:2;padding:10px}
+}
 
-    <footer class="footer">
-      <p id="footer-mark"></p>
-      <a href="#top">回到顶部 ↑</a>
-    </footer>
-  </main>
+/* V12：交通与行程正文去重后的层级 */
+.daycard .transport{font-size:11px;line-height:1.6}
+.daycard .row p{line-height:1.65}
 
-  <main class="ledger-view" id="ledger-view" data-site-view="ledger" data-module="ledger" hidden>
-    <div id="ledger-root"></div>
-  </main>
+/* 景点介绍与注意事项：默认收起，点击展开 */
+.spot-details{margin:8px 0 4px;border:1px solid #efdfda;border-radius:10px;background:#fffaf6;overflow:hidden}
+.spot-details summary{list-style:none;cursor:pointer;padding:8px 11px;color:#ad6a77;font-size:11px;font-weight:650;display:flex;align-items:center;justify-content:space-between}
+.spot-details summary::-webkit-details-marker{display:none}
+.spot-details summary:after{content:"＋";font-size:15px;color:#c98791;font-weight:400}
+.spot-details[open] summary:after{content:"－"}
+.spot-detail-block{padding:0 11px 8px}
+.spot-detail-block b{display:block;font-size:10px;color:#a66a72;margin:3px 0}
+.spot-detail-block p{font-size:11px;line-height:1.65;color:#76635d;margin:2px 0 5px}
+.spot-detail-block.caution{border-top:1px solid #f0e5df;padding-top:7px}
+@media(max-width:480px){.spot-details summary{padding:8px 10px}.spot-detail-block p{font-size:10.5px}}
 
-  <dialog class="map-dialog" id="map-dialog">
-    <button type="button" class="dialog-close" id="map-close" aria-label="关闭路线图">关闭</button>
-    <div id="map-dialog-content"></div>
-  </dialog>
+#money{font-size:1rem;--wine:#954d5e;--quiet:#75605b;--ok:#376550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#money [hidden]{display:none!important}
+#money h3{font-size:1.125rem;margin:.2rem 0}
+#money fieldset{padding:0;min-width:0;border:0;margin:0}
+#money label,#money legend,#money .mini,#money #bookFX{font-size:.875rem;min-width:0}
+#money legend{padding:0;margin:0 0 .25rem}
+#money .form{margin:.7rem 0 0;gap:.8rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#money .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#money .mini strong{font-size:clamp(1rem,4.7vw,1.28rem);color:var(--wine);margin-top:4px;letter-spacing:-.02em}
+#money input,#money select{font-size:1rem;margin-top:.25rem;min-width:0;min-height:44px}
+#money select{appearance:none;padding-right:1.8rem;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='M2 2l5 5 5-5' stroke='%23954d5e' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right .6rem center}
+#money .people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+#money .people label{cursor:pointer;justify-content:center;border:1px solid var(--line);background:white;gap:.25rem;padding:.45rem 0;min-height:42px;border-radius:12px;white-space:nowrap}
+#money .people input{margin:0;min-height:0;width:15px;height:15px;accent-color:var(--wine)}
+#money .people label:has(:checked){background:#f9e8e7;border-color:#d896a0;color:#813e4d}
+#money button{font:inherit;font-size:.875rem;cursor:pointer;min-height:38px;padding:.3rem .8rem;border-radius:1.4rem;background:#f8e9e8;color:var(--wine);border:0}
+#money button:disabled{opacity:.56;cursor:default}
+#money #saveBill{flex:1;color:white;background:var(--wine);font-size:1rem;min-height:46px}
+#money .book-head,#money #bookFX{display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#money #bookFX{justify-content:flex-start}
+#money #rate{width:6rem;margin:0}
+#money .book-hint,#money #billCount{color:var(--quiet);font-size:.875rem;font-weight:400}
+#money p,#money #bookMessage:not(:empty){margin:.6rem 0 0;font-size:.875rem}
+#money #bookStatus{margin:.3rem 0 .6rem}
+#money [role=status]{color:var(--ok)}
+#money .book-error{color:#a43630}
+#money #billForm{scroll-margin-top:4.3rem}
+#money .exp{font-size:1rem;gap:.6rem;align-items:flex-start;padding:.8rem 0;flex-wrap:wrap}
+#money .exp:last-child{border-bottom:0;padding-bottom:0}
+#money .exp>:first-child{flex:1 0 52%;min-width:0}
+#money .exp>:last-child{text-align:right;margin-left:auto;flex-shrink:0}
+#money .exp button{background:transparent;padding:.3rem .45rem;min-width:44px;text-decoration:underline;text-underline-offset:3px}
+#money .exp button.book-confirm{color:white;background:#9c423d;text-decoration:none}
+#money .book-receive{color:var(--ok)}
+#money .book-owe{color:var(--wine)}
+#money #transfers:not(:empty){background:#fbf0ec;border-radius:.8rem;padding:.8rem;margin-top:1rem}
+#money #transfers p{font-size:1rem;margin-top:.24rem}
+@media(max-width:385px){#money .people{grid-template-columns:1fr 1fr}#money .mini{padding:8px}#money .card{padding:12px}}
 
-  <dialog class="ticket-dialog" id="ticket-dialog" aria-labelledby="ticket-dialog-title">
-    <header>
-      <div>
-        <span>门票与预订</span>
-        <h2 id="ticket-dialog-title">门票详情</h2>
-      </div>
-      <button type="button" id="ticket-dialog-close" aria-label="关闭门票详情">关闭</button>
-    </header>
-    <div class="ticket-dialog__body" id="ticket-dialog-body"></div>
-  </dialog>
+:root{--rose:#984f62;--muted:#725f59;--pink:#c77a8a;--max:1080px}
+body{font-size:1rem;line-height:1.65;-webkit-text-size-adjust:100%;margin:0 auto;background:#fdf6ef}
+header{display:flex;align-items:center;justify-content:space-between;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#f6dbdc 0%,#fce7de 51%,#fff1d7);padding:12px max(22px,calc((100% - var(--max))/2 + 20px)) 14px;border-radius:0}
+.ey{font-size:.82rem;font-weight:650;letter-spacing:.15em;color:#915365}
+h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:700;letter-spacing:.04em;font-size:clamp(1.8rem,4.3vw,2.55rem);color:#613942;margin:.18em 0;line-height:1.35}
+.sub{font-size:.94rem;color:#744f4d}
+.sky{width:42%;max-width:430px;display:block}
+main{max-width:var(--max);padding:0 16px 64px}
+nav{justify-content:center;background:#fffaf6fa;box-shadow:0 1px 0 #efdcd6;gap:6px;overflow:visible;padding:9px 10px}
+button,summary,a{touch-action:manipulation}
+button{cursor:pointer}
+nav button,#daySubnav button,#uss .uss-subnav button{font:inherit;font-size:.97rem;font-weight:550;line-height:1.3;min-height:40px}
+nav button{width:min(24%,168px);padding:7px 3px;background:none;color:#74534e;border-radius:22px}
+nav .on{background:var(--rose)}
+:focus-visible{outline:3px solid #587b70;outline-offset:2px}
+#daySubnav,#uss .uss-subnav{top:58px;gap:8px;background:#fdf6effa;padding:12px 0 8px;justify-content:center}
+#daySubnav button{width:min(22%,118px);padding:5px 8px;color:#835462}
+#daySubnav .on,#uss .uss-subnav button.active{background:#994e62;color:#fff;border-color:#994e62}
+.card{padding:clamp(14px,2.5vw,26px);border-radius:19px;margin:10px auto 15px}
+.card h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:1.55rem;color:#5c3a39;font-weight:650}
+section:not(#days){max-width:770px;margin:auto}
+#days .date{font-size:.875rem;letter-spacing:.05em}
+#days .route{font-size:.98rem;color:#745750;margin:6px 0 15px}
+#days .legend,#days .bar-card .bar-address,#days .bar-reminder,footer,.muted{font-size:.88rem;line-height:1.65;color:#745c58}
+#days .daycard .row{grid-template-columns:7rem minmax(0,1fr);gap:6px 14px;padding:18px 0}
+#days .row:first-child{padding-top:0}
+#days .row>.time{font-size:.91rem;line-height:1.65;color:#984459;font-variant-numeric:tabular-nums}
+#days .row b,#days .row>.bar-card b{font-size:1.08rem}
+#days .row p,#days .spot-detail-block p,#tips .item{font-size:1rem;line-height:1.7;margin:4px 0;color:#674f4b}
+#days .spot-detail-block b,#days .spot-details summary,#days .note,#days .daycard .row>.transport,#days .daycard .link,#days .tag,#days .route-flow span{font-size:.9rem;line-height:1.62}
+#days .spot-details summary{color:#934454;padding:9px 11px}
+#days .daycard .row>.transport{margin:3px 0 0}
+#days .link{padding:6px 12px;color:#8f4154;margin-top:6px}
+#days .static-route-map{height:auto;width:100%;max-height:none;display:block}
+#days .map-link{display:block;border-radius:13px;overflow:hidden;cursor:zoom-in}
+#days .map-link img{margin:0}
+#days .flight{border-top:1px solid #efdbd0;padding-top:12px;margin:10px 0 0}
+#days .flight b{font-size:1rem;display:block}
+#days .flight p{margin:4px 0;font-size:.96rem;line-height:1.75}
+#days .flight strong{color:var(--rose)}
+#uss .project-row dd,#uss .project-row dt,#uss .lunch-options,#uss .note-list li,#uss .checklist label,#uss .slot h3,#uss .slot p,#uss .project-row p,#uss .checklist p{font-size:1rem;line-height:1.64;color:#644d47}
+#uss .slot>.time,#uss .slot>* .hint,#uss .section-heading .hint,#uss .hint,#uss .chip,#uss .tag,#uss .original-uss-section :is(th,td){font-size:.875rem;line-height:1.55}
+#uss .slot{grid-template-columns:7.4rem minmax(0,1fr)}
+#uss .uss-subnav button{min-width:0;padding:.4rem .22rem}
+#uss .checklist input[type=checkbox]{height:18px;width:18px;accent-color:var(--rose);flex:none}
+#tips{padding-top:6px}
+#tips h3{margin:0 0 5px}
+#money{padding-top:5px}
+#money .card{margin-top:10px}
+#money h2{font-size:1.35rem}
+#money [role=status].book-error{color:#a43630}
+@media(min-width:880px){
+ #days .day-layout{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:3.1%}
+ .trip-aside{position:sticky;top:134px}
+ .trip-aside .card{margin:0}
+ #days .day-layout .row{grid-template-columns:6.4rem minmax(0,1fr)}
+}
+@media(max-width:700px){
+ header{padding:24px 16px 17px;min-height:134px}
+ .sky{position:absolute;width:42%;right:-5%;bottom:6px;z-index:-1}
+ .sub{font-size:.83rem;max-width:60%;line-height:1.55}
+ .ey{font-size:.76rem;letter-spacing:.11em}
+ main{padding:0 10px 48px}
+ nav{gap:2px;padding:9px 4px}
+ nav button{font-size:.92rem}
+ #daySubnav{padding:9px 0 5px;gap:5px}
+ #daySubnav button{min-height:36px;font-size:.9rem}
+ #days .daycard .row{grid-template-columns:1fr;gap:3px;padding:14px 0}
+ #days .daycard .row>.transport,#days .bar-row .bar-card{grid-column:1/-1}
+ #days .daycard .time{margin:0}
+ #days .row b{font-size:1.04rem}
+ #days .route{font-size:.92rem}
+ #days .card h2{font-size:1.37rem}
+ #days .daycard .bar-heading{flex-wrap:wrap}
+ #uss .slot{grid-template-columns:1fr;gap:.4rem}
+ #uss .slot>.time{justify-self:start;padding:4px 10px}
+ #uss .project-row{grid-template-columns:1fr}
+ #uss .uss-subnav button{font-size:.92rem}
+ #uss .original-uss-section{padding:13px}
+}
+@media(max-width:355px){.sky{width:35%;bottom:5px}h1{font-size:1.56rem}nav button{font-size:.85rem}.ey{letter-spacing:.06em}}
 
-  <div class="place-map-overlay" id="place-map" hidden>
-    <section class="place-map-sheet" role="dialog" aria-modal="true" aria-labelledby="place-map-title">
-      <header><h2 id="place-map-title">地点地图</h2><button id="place-map-close" type="button" aria-label="关闭地点地图">关闭</button></header>
-      <iframe id="place-map-frame" title="地点地图" src="about:blank" sandbox="allow-scripts allow-same-origin allow-forms" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-      <footer><p>地图需要能够访问 Google 的网络。若一直空白，请在系统浏览器中打开。</p><a id="place-map-external" target="_blank" rel="noopener noreferrer">用 Google Maps 打开 ↗</a></footer>
-    </section>
+</style></head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#fbf5ef" name="theme-color"/><title>许愿坡县大太阳</title><body><header><div><div class="ey">SINGAPORE · 2027.01.16—01.19</div><h1>许愿坡县大太阳</h1><div class="sub">四人同行 · 三晚新加坡皇后酒店 · 城市漫游与海岛假期</div></div><svg aria-hidden="true" class="sky" viewBox="0 0 435 153" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f29d64"/><stop offset="1" stop-color="#ffd090"/></linearGradient>
+ <pattern id="glass" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M.5 0V5M0 4.5H5" stroke="#ffede3" stroke-width=".9"/></pattern>
+ <g id="tree">
+ <path d="M-3 0C-1-26 -6-34 -16-43L-30-57Q0-50 30-57L16-43Q1-28 3 0" fill="#985b70"/>
+ <ellipse cy="-56" rx="31.5" ry="5" fill="#c78588"/>
+ <path d="M-26 -55Q0 -30 0 0M-18 -56Q0 -28 0 0M-7 -55L0 0M25 -55Q0 -30 0 0M15 -56Q0 -28 0 0M7 -55L0 0" stroke="#fed7b5" stroke-width="1.5"/>
+ <ellipse cy="-56" rx="29" ry="3" fill="#62897b"/>
+ </g>
+</defs>
+<circle cx="257" cy="77" r="64" fill="url(#warm)"/>
+<g fill="#fff8ee"><path d="M23 65q8-8 19-7c9-18 29-19 37-3q13-1 17 10Z"/><path d="M268 38q6-9 18-8c7-22 32-22 40-3 7-4 18 0 22 11Z"/></g>
+<path fill="#ebc0b3" d="M17 127v-15h16V93h9v-5h12v20h17V76h17v-9h8v41h13V88h20V54h14V44h5v10h6v30h120V69h16v26h15v-6h9V77h10v24h27v-8h18v8h21v27Z"/>
+<g stroke="#bd8186" stroke-width="1.8" transform="translate(92 90)"><circle r="34.5"/><circle r="32"/><path d="M-16 37L0 0 15 37" stroke-width="4"/><path d="M0 -33V33M-33 0H33M-23-23L23 23M23-23L-23 23M-11 -31L11 31M-31 11L31 -11M-31 -11L31 11M-11 31L11 -31" stroke-width=".8"/></g>
+<g fill="#ae6879"><path id="h" d="M153 126L161 48H181L187 126Z"/><use href="#h" x="38"/><use href="#h" x="76"/></g>
+<g fill="url(#glass)"><use href="#h"/><use href="#h" x="38"/><use href="#h" x="76"/></g>
+<path d="M142 42Q195 48 272 32L264 46Q206 57 155 53Q143 51 142 42" fill="#945769"/>
+<path d="M141 41Q194 45 271 31" stroke="#6b8472" stroke-width="4.5" stroke-linecap="round"/>
+<g fill="#fff4e4" stroke="#b98382" stroke-width="1.7"><path d="M105 125Q83 113 80 96Q97 97 107 109Q108 98 116 88Q123 99 123 109Q134 96 150 94Q146 112 124 125Z"/><path d="M107 109L112 125M123 109L118 125"/></g>
+<use href="#tree" transform="translate(322 128) scale(1.3)"/><use href="#tree" transform="translate(381 128) scale(.83)"/><use href="#tree" transform="translate(275 128) scale(.72)"/>
+<path d="M8 127Q41 109 59 119Q69 112 87 122H135Q153 107 168 121H238Q257 105 280 116Q301 109 311 120Q341 95 363 113Q390 99 420 127Z" fill="#779c89"/>
+<path d="M5 128H423M58 134H140M167 134H249M282 134H362M225 140H320M133 141H194M190 148H243" stroke="#79a69b" stroke-linecap="round" stroke-width="3"/>
+<path d="M81 24q6-2 11 3 4-7 11-7M113 32q4-1 7 2 2-5 7-5" stroke="#ab7072" stroke-width="2" stroke-linecap="round"/>
+</svg>
+</header>
+<nav><button class="on" data-id="days">每日行程</button><button data-id="uss">环球影城</button><button data-id="money">旅行记账</button><button data-id="tips">出行须知</button></nav><main><div class="subnav" id="daySubnav"><button data-day="day16">16日</button><button data-day="day17">17日</button><button data-day="day18">18日</button><button data-day="day19">19日</button></div>
+<section class="tab on" id="days">
+<div class="card daycard" id="day16"><div class="date">DAY 01 · 1月16日 周六</div><h2>滨海湾 · 城市初见</h2><div class="route">樟宜机场 → 皇后酒店寄存行李 → 鱼尾狮公园 → 滨海艺术中心 → 莱佛士城 → 皇后酒店休息 → 花穹、云雾林 → 超级树 → 金沙</div><div class="day-layout"><aside class="trip-aside">
+<a href="sg-map-16.png" class="map-link" target="_blank" rel="noopener" aria-label="放大查看1月16日路线图"><img alt="1月16日实际地图路线，含返回皇后酒店休息" class="static-route-map" src="sg-map-16.png"/></a><div class="legend">按当天实际游览顺序编号；H为皇后酒店。上午滨水区步行，莱佛士城后回酒店休息，下午乘车前往滨海湾花园。</div>
+<div class="flight"><b>1 月 16 日凌晨出发</b><p>香港 <strong>01:40</strong> 至新加坡 <strong>05:40</strong><br/>杭州 <strong>01:20</strong> 至新加坡 <strong>06:20</strong></p><p>两组都要在 15 日晚上到出发机场。到达航站楼以当日航班信息为准。</p></div></aside><div class="timeline"><div class="row"><div class="time">07:00—09:00</div><div><b>樟宜机场落地 → 皇后酒店</b><p>两组分别入境，出关后在群里确认航站楼和集合点，四人会合后一起进城。先到酒店寄存行李，并询问是否可以提前入住。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Royal+Queens+Singapore" target="_blank">导航皇后酒店（12 Queen Street）</a><div class="note">酒店标准入住时间为15:00；提前入住以酒店现场确认为准。</div></div><div class="transport">交通：机场 → 酒店建议打车（4人＋4个20寸箱子）；到酒店寄存后市区短途可步行。</div></div>
+<div class="row"><div class="time">09:00—10:00</div><div><b>早餐、简单整理</b><p>先问前台抵达当天能否在酒店吃早餐，如未含当日早餐，就在酒店附近吃。整理好随身物品再出门。</p></div><div class="transport">交通：酒店 → 鱼尾狮建议打车或地铁＋步行；4人同行打车更省体力。鱼尾狮 → 滨海艺术中心沿滨水步道步行。</div></div>
+<div class="row"><div class="time">10:00—11:30</div><div><b>鱼尾狮公园 → 滨海艺术中心外观及岸边</b><p>先拍鱼尾狮与金沙合影，再沿滨水步道走一小段，到滨海艺术中心外观拍照即可，不必绕完整个滨海湾。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Merlion+Park+Singapore" target="_blank">导航鱼尾狮公园（Merlion Park）</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Esplanade+Theatres+on+the+Bay+Singapore" target="_blank">导航滨海艺术中心</a><div class="note">鱼尾狮不要只搜“Merlion”或其他鱼尾狮雕像，认准 Merlion Park。若搭地铁前往，Raffles Place站H出口步行约5—10分钟；本段以短距离步行为主。</div><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>鱼尾狮公园是新加坡最具代表性的城市地标之一，鱼身象征新加坡早期的渔村历史，狮头则呼应“狮城”的传说。这里最经典的拍照角度，是站在鱼尾狮喷水池附近，把喷水动作、滨海湾金沙酒店和城市天际线一起收入画面。沿滨海步道往滨海艺术中心方向走，可以看到金沙、螺旋桥和滨海湾水岸的不同视角。滨海艺术中心因外形像榴莲而被称为“榴莲壳”，即使不进剧场，也值得在外部平台和海边停留拍照。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>鱼尾狮公园通常人比较多，想拍到完整喷水效果可以稍微等候空档；中午日照强，建议戴帽子、防晒并补水。滨海艺术中心这段以外观和岸边散步为主，不必绕完整个滨海湾。拍照时留意湿滑地面及其他游客，不要翻越护栏。</p></div></details></div><div class="transport">交通：滨海艺术中心 → 莱佛士城步行约10—15分钟；如天气炎热可打车。</div></div>
+<div class="row"><div class="time">11:30—14:30</div><div><b>莱佛士城午餐、逛商场、喝咖啡休息</b><p>这一段刻意留宽松：在莱佛士城解决午餐，逛逛商场、喝咖啡、坐下来休息。如果酒店提前安排好房间，可以直接回酒店休息。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Raffles+City+Shopping+Centre+Singapore" target="_blank">导航莱佛士城</a><div class="note">午餐可选商场内餐厅或美食广场，按现场营业情况选择；不要把这段排成连续赶路。</div><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>莱佛士城位于市政厅核心区域，连接地铁站，商场内有餐厅、美食广场、咖啡馆和各类商店。它不是必须专程打卡的观光景点，而是很适合第一天落地后的“缓冲站”：可以在这里吃一顿舒服的午餐、买饮用水或日用品，再找咖啡馆坐下来休息。若天气炎热或下雨，室内环境也能让行程更轻松。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>第一天是夜航后抵达，不建议把这段时间安排成购物任务。先吃饭、补水、休息为主；如果酒店提前有房，优先回酒店休息。</p></div></details></div><div class="transport">交通：莱佛士城 → 皇后酒店步行约5—10分钟，带着疲劳状态可短程打车。</div></div>
+<div class="row"><div class="time">15:00—16:15</div><div><b>酒店入住、洗澡、休息</b><p>回新加坡皇后酒店办理入住，洗澡、补觉或简单休息。夜航之后不建议从早上一直连续游玩，这段尽量保留。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Royal+Queens+Singapore" target="_blank">导航回皇后酒店</a></div><div class="transport">交通：皇后酒店 → 滨海湾花园建议打车，避免换乘和步行耗时。</div></div>
+<div class="row"><div class="time">16:45—19:00左右</div><div><b>花穹＋云雾林</b><p>给花穹与云雾林两座温室预留约2小时多一点。购票选择 Flower Dome（花穹）＋Cloud Forest（云雾林）组合，不要误买成 Floral Fantasy（花穹奇幻园）。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Bayfront+MRT+Station+Exit+B+Singapore" target="_blank">导航Bayfront地铁站B出口</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Gardens+by+the+Bay+Flower+Dome" target="_blank">导航花穹入口</a><div class="note">不要只搜“滨海湾花园”，容易被带到外围道路或停车场。建议导航Bayfront地铁站B出口，或 Gardens by the Bay站1号出口，再步行进园。鱼尾狮至花园跨越滨海湾，需乘车，不要把两处误认为可以直接步行连通。</div><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>滨海湾花园的两座冷室温室风格不同，建议都安排。花穹（Flower Dome）模拟地中海及半干旱气候，能看到来自不同地区的植物、花卉主题展陈和大型园艺布景，适合慢慢逛、拍花景。云雾林（Cloud Forest）则以高耸的室内瀑布、垂直绿植山体和空中步道为亮点，进入后会先看到壮观的瀑布，再沿高处步道逐层游览，视角变化很丰富。两馆都属于室内冷气空间，是新加坡炎热天气里很舒服的体验。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>建议先确认双馆票种和预约时段，注意 Flower Dome（花穹）与 Floral Fantasy（花穹奇幻园）是不同景点，不要买错。云雾林瀑布附近容易有水雾，手机镜头注意防潮；馆内温度较低，可带一件薄外套。两馆都值得拍照，预留约2小时以上比较从容。</p></div></details></div><div class="transport">交通：花穹/云雾林 → 超级树步行，园内按指示牌前往。</div></div>
+<div class="row"><div class="time">19:45</div><div><b>超级树灯光秀</b><p>从温室前往 Supertree Grove，按19:45这一场安排。地面观赏免费，不需要购买空中走廊或观景台门票。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Supertree+Grove+Singapore" target="_blank">导航超级树核心观赏区</a><div class="note">不要只搜“滨海湾花园”后再临时找位置，直接导航 Supertree Grove（超级树丛）。灯光秀场次以当天官方公告为准。</div><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>超级树丛（Supertree Grove）是滨海湾花园最有辨识度的景观，巨型树状结构上覆盖着垂直绿植，白天看结构和植物，夜晚则会随着音乐呈现灯光变化。灯光秀的魅力在于仰视视角：站在树群中央，可以感受到灯光在多棵超级树之间流动。这里也是拍摄新加坡夜景的经典地点。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>建议提前10—15分钟到场，找一个能同时看到多棵超级树的位置；地面观赏通常免费，OCBC空中走道是另外收费的项目，不看空中走道也不影响欣赏灯光秀。演出时间可能因活动或天气调整，以当天官方公告为准。</p></div></details></div><div class="transport">交通：超级树 → 金沙购物中心步行，经园区步道/连接通道；晚餐后打车回酒店或按体力乘地铁。</div></div>
+<div class="row"><div class="time">20:30左右</div><div><b>滨海湾金沙购物中心晚餐</b><p>在滨海湾金沙购物中心用餐，可选 Rasapura Masters 食阁（B2层）；吃完看精神状态简单逛逛。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Rasapura+Masters+Marina+Bay+Sands" target="_blank">导航Rasapura Masters食阁</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Marina+Bay+Sands+The+Shoppes" target="_blank">导航金沙购物中心</a><div class="note">如果灯光秀结束后人流较多，前往金沙可按现场步行指示或乘车，不必为了打卡额外绕行。</div><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>滨海湾金沙购物中心（The Shoppes at Marina Bay Sands）紧邻滨海湾，是大型室内购物与餐饮空间。除了品牌店，商场内也有美食广场和多种餐厅选择。Rasapura Masters 集合了多种新加坡及亚洲风味，适合同行四人各自选择喜欢的食物，也方便在看完超级树灯光秀后快速解决晚餐。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>晚餐高峰时热门档口可能需要排队，建议先找座位再分头买餐；如果第一天体力不足，吃完不必强行购物，早点回酒店休息更合适。</p></div></details></div></div>
+</div></div></div>
+<div class="card daycard" id="day17"><div class="date">DAY 02 · 1月17日 周日</div><h2>城市漫游 · 老城与河岸</h2><div class="route">甘榜格南、哈芝巷 → 国家美术馆 → 福康宁树洞 → 旧禧街 → 克拉码头 → 牛车水</div><div class="day-layout"><aside class="trip-aside">
+<a href="sg-map-17.png" class="map-link" target="_blank" rel="noopener" aria-label="放大查看1月17日路线图"><img alt="1月17日实际地图路线" class="static-route-map" src="sg-map-17.png"/></a><div class="legend">按实际游览顺序编号；H为皇后酒店。地图显示真实街道与街区，路线跨越市中心，步行与地铁/短程打车结合。</div>
+</aside><div class="timeline"><div class="row"><div class="time">09:00</div><div><b>酒店早餐后出发</b><p>前往甘榜格南。</p></div><div class="transport">交通：酒店 → 甘榜格南建议步行或打车；四人同行、天气热时优先打车。</div></div><div class="row"><div class="time">10:00</div><div><b>甘榜格南、哈芝巷</b><p>苏丹回教堂周边、特色街巷拍照。导航认准 Sultan Mosque（苏丹回教堂），不要只搜“哈芝巷”，避免落到巷子另一端。</p><a _blank"="" class="link target=" href="https://www.google.com/maps/search/?api=1&amp;query=Sultan+Mosque+Singapore">导航苏丹回教堂</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>甘榜格南（Kampong Gelam）是新加坡马来文化和穆斯林文化的重要历史街区，金色穹顶的苏丹回教堂（Sultan Mosque）是这里最醒目的地标。周边有传统店屋、香水店、地毯店和特色餐馆。旁边的哈芝巷（Haji Lane）街道不长，但彩色墙绘、涂鸦、独立设计小店和咖啡馆很集中，是拍照和闲逛的热门地点。这里适合放慢速度，感受与滨海湾现代建筑不同的老街氛围。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>建议先到苏丹回教堂外观拍照，再步行逛哈芝巷和周边小巷。进入清真寺需遵守现场着装规定，必要时使用入口提供的遮盖衣物；礼拜时段部分区域可能限制游客进入。店铺开门时间不完全一致，早到时可先逛街区外观。</p></div></details></div><div class="transport">交通：甘榜格南 → Zam Zam步行约3—5分钟。</div></div><div class="row"><div class="time">11:30</div><div><b>Zam Zam午餐</b><p>馅饼、香饭适合分享，约S$12—20/人。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Singapore+Zam+Zam+Restaurant" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>Singapore Zam Zam 是苏丹回教堂附近的老牌印度穆斯林餐馆，招牌包括印度煎饼（Murtabak）、印度香饭（Biryani）等。煎饼通常会包入鸡肉、羊肉或牛肉馅料，搭配咖喱汁食用；多人同行可以点不同口味分享，体验当地常见的印度穆斯林风味。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>午餐时段可能排队，建议先观察份量再点餐，避免点得过多。对香料敏感或不吃某些肉类，可以点单时先确认馅料和调味；具体价格以现场菜单为准。</p></div></details></div><div class="transport">交通：Zam Zam → 国家美术馆建议打车约10分钟；也可搭公交/地铁后步行，别为省一段车程频繁换乘。</div></div><div class="row"><div class="time">13:00—15:00</div><div><b>国家美术馆</b><p>预留约2小时。普通票约S$20；如看特展选All Access并预约时段。国家博物馆为替换项，不建议两馆叠加。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=National+Gallery+Singapore" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>新加坡国家美术馆（National Gallery Singapore）由前最高法院和旧政府大厦改造而成，建筑本身就很值得参观：保留了殖民时期建筑外观，同时通过连廊、玻璃穹顶和现代展厅连接两座建筑。馆藏重点是新加坡及东南亚近现代艺术，能帮助游客了解本地与区域艺术发展。即使不是艺术爱好者，也可以把它当作一处建筑、人文与室内休息结合的景点。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>馆内展厅较多，建议入馆前先看导览图，挑选感兴趣的展区，不必追求全部看完。门票类别、特展是否另收费及开放时间可能变化，出发前查看官网；馆内请勿触摸展品，拍照限制以展厅标识为准。</p></div></details></div><div class="transport">交通：国家美术馆 → 福康宁树洞建议打车，或步行约15—20分钟（天气凉爽时）。</div></div><div class="row"><div class="time">约15:30</div><div><b>福康宁公园树洞</b><p>不要只搜“福康宁公园”，直接导航 Fort Canning Tree Tunnel（福康宁树洞），位于 Penang Road / Dhoby Ghaut 一侧；从 Dhoby Ghaut站B出口方向前往，穿过Penang Road后左转。排队超过20分钟可跳过。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Fort+Canning+Tree+Tunnel" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>福康宁公园（Fort Canning Park）曾是新加坡重要的历史高地，园内有历史遗迹、绿地和步道。大家常说的“树洞”其实是一个从螺旋楼梯底部向上仰拍的取景点，圆形楼梯口被树木和自然光包围，形成很有层次的画面。它更像一个拍照点，而不是需要长时间游览的独立景区；如果时间允许，也可以顺路看看公园里的历史遗迹和绿荫步道。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>树洞位置在公园靠近Dhoby Ghaut／Penang Road一侧，公园有多个入口，导航时要选 Fort Canning Tree Tunnel，避免被带到其他入口后再走很远。热门时段可能排队，建议控制拍照时间；台阶较窄，注意脚下，不要攀爬或越过围栏。</p></div></details></div><div class="transport">交通：树洞 → 旧禧街警察局步行约10—15分钟。</div></div><div class="row"><div class="time">约16:15</div><div><b>旧禧街警察局</b><p>导航 Old Hill Street Police Station（旧禧街警察局），地址140 Hill Street，仅安排外观拍照。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Old+Hill+Street+Police+Station" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>旧禧街警察局（Old Hill Street Police Station）最醒目的特色是整栋建筑排列整齐的彩色窗框，色彩鲜明，与周边现代城市建筑形成对比。它原本是警察局，如今是政府办公建筑，主要看点在外立面，适合在路边停留拍照。可以尝试从街对面取景，把整栋彩色窗户拍完整。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>这里不需要安排很长时间，外观拍照约10—15分钟即可。注意不要进入办公区域或阻碍人行道，也不要站到车道上拍照。</p></div></details></div><div class="transport">交通：旧禧街 → 克拉码头步行约10分钟。</div></div><div class="row"><div class="time">约16:45</div><div><b>克拉码头</b><p>河畔散步、拍照，稍作休息。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Clarke+Quay+Singapore" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>克拉码头（Clarke Quay）位于新加坡河畔，彩色仓库式建筑、河岸餐厅和游船码头构成了很有特色的滨水街区。白天可以看河景和历史建筑，傍晚灯光亮起后氛围更热闹。这里适合沿河散步、坐下来喝饮料，也可以观察新加坡河上的游船和两岸建筑。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>如果只是散步拍照，不需要门票或预约；若想乘新加坡河游船，需要另外确认码头、班次和票价。傍晚餐厅逐渐热闹，注意保管随身物品，雨后河边地面可能湿滑。</p></div></details></div><div class="transport">交通：克拉码头 → 牛车水建议搭地铁东北线1站（Clarke Quay→Chinatown），也可打车。</div></div><div class="row"><div class="time">18:00</div><div><b>牛车水、晚餐</b><p>牛车水不要只搜区域名，建议导航 Chinatown MRT Station A出口（宝塔街），出站即达核心步行区。晚餐可选Chinatown Point的Song Fa肉骨茶，约S$20—30/人。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Chinatown+Point+Singapore" target="_blank">谷歌导航</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>牛车水（Chinatown）是新加坡华人移民历史的重要街区，保留了传统店屋、庙宇、市场和特色餐馆。宝塔街一带适合步行闲逛，周边可看到佛牙寺龙华院、马里安曼兴都庙等不同文化背景的宗教建筑，也有纪念品店和本地小吃。这里很适合把晚餐与街区漫步结合起来，感受新加坡多元文化。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>建议以宝塔街为起点，再按体力选择周边街巷，不必每个景点都打卡。进入寺庙请注意着装与现场礼仪；夜间部分店铺会提前打烊，若有指定餐厅，先确认营业时间及排队情况。</p></div></details></div></div><div class="note">福康宁树洞在公园北侧，旧禧街在南侧，需预留穿园与过街时间。若美术馆逛得久，可压缩树洞停留。</div></div></div></div>
+<div class="card daycard" id="day18"><div class="date">DAY 03 · 1月18日 周一</div><h2>环球影城 · 圣淘沙夜游</h2><div class="route">酒店 → 环球影城 → 马锦记 → 西乐索海滩 → 心之音 → 茄子酒吧</div><div class="day-layout"><aside class="trip-aside"><div class="card"><h3>当日路线总览</h3><div class="static-route-fallback"><div class="route-flow"><span class="hotel">H 皇后酒店</span><b>→</b><span>1 VivoCity</span><b>→</b><span>2 环球影城</span><b>→</b><span>3 WEAVE·马锦记</span><b>→</b><span>4 西乐索海滩</span><b>→</b><span>5 心之音</span></div><p>从港湾站进岛，海滩站附近步行游览。</p></div><div class="legend">按当天行程顺序编号；H为皇后酒店。市区至港湾乘地铁，入岛搭圣淘沙捷运，岛内以步行为主。</div></div></aside><div class="timeline"><div class="row"><div class="time">08:35</div><div><b>酒店早餐后出发</b><p>抵达环球影城入口后，按开园时间入园。入岛方式与换乘路线见下方交通提示。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=VivoCity+Lobby+L+Sentosa+Express" target="_blank">导航VivoCity三楼Lobby L</a></div><div class="transport">交通：皇后酒店 → 环球影城建议地铁：步行至百胜站→环线至多美歌→换乘东北线至港湾→VivoCity三楼Lobby L搭圣淘沙捷运至名胜世界站。捷运入岛S$4/人；打车可作为省时备选。</div></div><div class="row"><div class="time">10:00—17:00</div><div><b>环球影城</b><p>逆时针游览，完整项目、刺激程度、餐饮与备选项目见环球影城子页面。</p><button class="link" style="border:0" id="parkGo">查看环球影城攻略</button><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>新加坡环球影城（Universal Studios Singapore）位于圣淘沙名胜世界，规模不算特别大，但主题区域集中，适合按区域顺序游玩。园区亮点不只是刺激项目，也包括电影场景布置、角色互动、现场演出和主题商店。对不玩大型过山车的游客来说，变形金刚3D、史瑞克4D、小黄人区域、未来水世界等也能组成比较完整的一天。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>入园前先在官方App查看当天开放时间、项目维护和演出场次；热门项目尽量优先体验，室外排队做好防晒和补水。园区步行量较大，穿舒适鞋。项目有身高、健康和安全限制，现场以工作人员指引为准。完整项目和餐饮选择见环球影城独立页面。</p></div></details></div><div class="transport">交通：环球影城园内步行游玩；出园后步行至WEAVE商场B1马锦记。</div></div><div class="row"><div class="time">17:15—18:30</div><div><b>马锦记晚餐</b><p>WEAVE商场B1 #B1-207。导航目的地选WEAVE，不要只搜“圣淘沙”或“马锦记”；推荐鱼头配油条煲、黑松露滑蛋、啫啫板栗南瓜、孜然辣子鸡，四人约S$110—150，以现场菜单为准。</p><a _blank"="" class="link target=" href="https://www.google.com/maps/search/?api=1&amp;query=Fire+Clay+WEAVE+Sentosa">导航马锦记</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>马锦记安排在环球影城出园后，适合四人坐下来点几道菜分享，作为从园区游玩切换到海边夜游前的一顿正餐。可以结合大家口味选择鱼类、蛋类、蔬菜和肉类，避免全桌都是重口味菜式。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>这段晚餐时间会影响后面的海滩和心之音安排，建议控制用餐节奏；到店后先确认是否需要等位，并留意餐厅实际营业时间和当日菜单。</p></div></details></div><div class="transport">交通：马锦记 → 名胜世界站步行；搭圣淘沙捷运至海滩站（2站），再步行至西乐索海滩。</div></div><div class="row"><div class="time">18:30—19:30</div><div><b>西乐索海滩</b><p>名胜世界站搭免费捷运至海滩站，步行至西乐索靠站一段；日落约19:16—19:17。导航请选 Siloso Beach（西乐索海滩），不要只搜“圣淘沙海滩”。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Siloso+Beach+Sentosa" target="_blank">导航西乐索</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>西乐索海滩（Siloso Beach）是圣淘沙氛围较活跃的一段海岸，沿岸有沙滩、海景步道和休闲餐饮。傍晚来这里可以看看海面、拍照、吹海风；如果天气晴朗，也有机会看到日落时天空和海面的颜色变化。相比白天，这个时段更适合轻松散步，不必安排水上活动。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>海滩日落景色受云层和天气影响，不保证每天都能看到明显晚霞。沙滩上注意保管手机和随身物品，海边可能有风；若下雨或雷电，及时离开开阔沙滩并遵从现场安全提示。</p></div></details></div><div class="transport">交通：西乐索 → Glow Garden/心之音步行，沿灯光步道至Lookout Loop，再步行至英比奥站。</div></div><div class="row"><div class="time">19:35—20:05</div><div><b>心之音</b><p>从 Glow Garden（光苑）进入心之音夜间灯光步道，沿途游览至 Lookout Loop。规划时段19:30—21:15，出发前核实开放安排。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Glow+Garden+Sentosa" target="_blank">导航光苑入口</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>心之音（Sentosa Sensoryscape）是一条连接圣淘沙不同区域的感官步道，将植物、声音、灯光和互动装置融入沿途空间。白天能看到景观设计与植物，夜间部分区域会切换为灯光体验，适合饭后慢慢走一段、拍摄氛围感照片。它不是传统游乐设施，更像一段沉浸式夜间散步路线。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>夜间灯光体验的开放时段、互动内容可能随季节或活动调整，出发前查看圣淘沙官方公告。步道部分区域有台阶和光影变化，注意脚下并避免边走边长时间看手机；预留离开圣淘沙前往酒吧的交通时间。</p></div></details></div><div class="transport">交通：英比奥 → VivoCity搭圣淘沙捷运；再从港湾站搭东北线至多美歌，换环线至百胜，最后步行到酒吧。若时间紧或已接近预约时间，可直接打车到酒吧附近。</div></div><div class="row"><div class="time">20:10</div><div><b>离开心之音，前往武吉士</b><p>结束心之音后前往武吉士的 TAAN IZA-BAR。车程受路况影响，建议预留约20—30分钟，不再安排其他景点。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=TAAN+IZA-BAR+1+Liang+Seah+Street+Singapore" target="_blank">Google 地图导航</a></div></div><div class="row bar-row"><div class="time">21:10—21:30</div><div class="bar-card"><div class="bar-heading"><b>TAAN IZA-BAR</b><span class="tag">已预约</span></div><p>预约时间 21:30｜建议提前10—20分钟抵达，目标21:10—21:15到店，预留找店、确认预约和入座时间。</p><p class="bar-address">地址：1 Liang Seah Street, #01-03/04, Singapore 189022（武吉士 Bugis）</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=TAAN+IZA-BAR+1+Liang+Seah+Street+Singapore" target="_blank">导航至 TAAN IZA-BAR</a><div class="bar-reminder">已提前预约，无需重复订位；到店后报预约信息即可。</div></div></div><div class="note">巴拉湾为备选：若18:20前吃完可考虑，但吊桥小岛18:00停止入场。雨天优先室内项目及WEAVE用餐。</div></div></div></div>
+<div class="card daycard" id="day19"><div class="date">DAY 04 · 1月19日 周二</div><h2>星耀樟宜 · 返程日</h2><div class="route">皇后酒店 → 星耀樟宜 → T1出发</div><div class="day-layout"><aside class="trip-aside"><div class="card"><div class="date">樟宜机场 · T1 出发</div><div class="flight"><b>珠海组 · 经重庆</b><p><strong>14:35</strong> 新加坡出发，19:35 抵达重庆江北 T3。CZ2096 由重庆航空 OQ2096 实际承运。</p><p><strong>22:20</strong> 搭乘 CZ5802，1 月 20 日 00:15 抵达珠海金湾。</p></div><div class="flight"><b>杭州组 · 直飞</b><p><strong>14:50</strong> 搭乘 MF8704，20:15 抵达杭州萧山 T4。</p></div></div></aside><div class="timeline"><div class="row"><div class="time">08:15</div><div><b>酒店早餐、退房</b><p>提前吃好酒店早餐，退房后 08:15 带齐四个约 20 寸登机箱出发。</p></div><div class="transport">交通：酒店 → 星耀樟宜建议打车，4人＋4件登机箱请预订可放下行李的车型。</div></div><div class="row"><div class="time">约09:00</div><div><b>星耀樟宜森林谷</b><p>游览星耀樟宜森林谷与雨漩涡。森林谷免费开放；如希望轻装游览，可先寄存行李，结束后取回。</p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Jewel+Changi+Airport" target="_blank">导航星耀樟宜</a><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>星耀樟宜（Jewel Changi Airport）是机场航站楼之间的综合空间，中央森林谷以多层室内绿植和步道构成，适合在返程前轻松散步。它与机场购物、餐饮空间连在一起，既是景点也是机场配套。雨漩涡就在中央区域，是星耀樟宜最有代表性的视觉焦点。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>森林谷公共区域可免费进入，但部分付费体验项目需单独购票。先确认行李寄存点和航班所在航站楼，给返回T1出发大厅、值机及安检留足时间；不要把购物和拍照排得太满。</p></div></details></div><div class="transport">交通：星耀樟宜 → T1出发大厅步行，Jewel与T1相连。</div></div><div class="row"><div class="time">10:00</div><div><b>雨漩涡</b><p>观赏雨漩涡，之后按计划前往T1出发大厅；运行时间以现场公告为准。</p><details class="spot-details"><summary>景点介绍与注意事项</summary><div class="spot-detail-block"><b>简单介绍</b><p>雨漩涡（HSBC Rain Vortex）是星耀樟宜中央的室内瀑布，从高处倾泻至下方水池，周围环绕多层森林谷景观。白天自然光下适合拍清晰的瀑布与绿植，夜间灯光时段则有不同的视觉效果。你们返程日早上到访，重点可以放在近距离观赏和拍照。</p></div><div class="spot-detail-block caution"><b>游玩提醒</b><p>瀑布运行时间可能因维护、天气或机场安排变化，以现场公告为准。靠近水池区域可能有水雾，注意保护手机和相机；不要越过围栏，拍照时避免堵塞通道。</p></div></details></div><div class="transport">交通：T1内步行至值机柜台和安检区域。</div></div><div class="row"><div class="time">约11:00</div><div><b>前往T1出发大厅</b><p>两组均从T1出发，按航司要求办理乘机手续，再出境候机。计划全程不托运，登机箱的尺寸和重量以各段机票规定为准。</p></div></div><div class="row"><div class="time">14:35 / 14:50</div><div><b>分组返程</b><p>珠海组 14:35 出发，经重庆中转。杭州组 14:50 直飞。请分别查看登机牌上的登机口和登机时间。</p></div></div><div class="note">返程日不要把Jewel逛得太满。洗漱品、香水、酱料等按随身液体/膏体安检规则准备；珠海组还需考虑重庆转机安检。</div></div></div></div>
+</section>
+<section class="tab" id="uss"><div aria-label="环球影城子页面" class="uss-subnav" role="tablist"><button aria-controls="uss-park" aria-selected="true" class="active" data-uss-tab="uss-park" role="tab" type="button">园区游玩</button><button aria-controls="uss-notes" aria-selected="false" data-uss-tab="uss-notes" role="tab" type="button">注意事项</button><button aria-controls="uss-checklist" aria-selected="false" data-uss-tab="uss-checklist" role="tab" type="button">准备清单</button></div><div class="card original-uss-section uss-panel active" id="uss-park">
+<div class="section-heading"><p class="hint">园内逆时针游览 · 按区域与时间顺序安排</p></div>
+<ol class="timetable"><li class="slot" id="park-scifi"><p class="time">10:00–11:05</p><div><h3>科幻城市</h3><dl class="project-list"><div class="project-row"><dt>变形金刚 3D <span class="thrill-badge thrill-motion">动感易晕</span></dt><dd>室内动感车，座椅晃动，画面有模拟下坠。想玩的优先排队。</dd></div><div class="project-row"><dt>双轨过山车 · HUMAN 红轨 <span class="thrill-badge thrill-high">高刺激</span></dt><dd>坐式户外高速过山车，有急转和下冲，全程无倒转。朋友可选。</dd></div><div class="project-row"><dt>双轨过山车 · CYLON 蓝轨 <span class="thrill-badge thrill-high">高刺激</span></dt><dd>悬挂式户外高速过山车，双脚悬空，有多次倒转。朋友可选。</dd></div><div class="project-row"><dt>大黄蜂节拍秀</dt><dd>街舞表演与大黄蜂登场，按当天场次观看。</dd></div><div class="project-row"><dt>园区拍照</dt><dd>科幻城街景，适合等同行者时拍照。</dd></div><div class="project-row"><dt>旋转飞盘 <span class="thrill-badge thrill-motion">动感易晕</span> <span class="thrill-badge backup-badge">备选</span></dt><dd>圆形座舱连续旋转。</dd></div></dl></div></li><li class="slot" id="park-egypt"><p class="time">11:05–11:50</p><div><h3>古埃及</h3><dl class="project-list"><div class="project-row"><dt>木乃伊复仇 <span class="thrill-badge thrill-high">高刺激</span></dt><dd>黑暗中的室内高速过山车，含突然加速、倒退和下坠。可选。</dd></div><div class="project-row"><dt>寻宝奇兵</dt><dd>慢速观光小车，穿过埃及考古布景。</dd></div><div class="project-row"><dt>神庙拍照</dt><dd>方尖碑、巨型雕像和神庙外景。</dd></div></dl></div></li><li class="slot" id="park-lost"><p class="time">11:50–13:20</p><div><h3>失落的世界</h3><dl class="project-list"><div class="project-row"><dt>未来水世界</dt><dd>真人水上特技秀，有追逐和爆破。开园后查看场次，午饭时间可随场次调整。</dd></div><div class="project-row"><dt>天幕飞行 <span class="thrill-badge thrill-medium">中等刺激</span></dt><dd>悬挂式飞行项目，双脚悬空，有短暂俯冲。可选。</dd></div><div class="project-row"><dt>迅猛龙见面</dt><dd>迅猛龙与驯养员互动，按当天场次观看。</dd></div><div class="project-row"><dt>恐龙孵化秀</dt><dd>小迅猛龙破壳的现场演出，按当天场次观看。</dd></div><div class="project-row"><dt>恐龙骑士 Dino-Soarin’ <span class="thrill-badge backup-badge">备选</span></dt><dd>翼龙造型座椅缓慢旋转和升降。</dd></div></dl></div></li>
+<li class="slot" id="park-lunch"><p class="time">同一时段</p><div><h3 id="lunch-heading">午饭</h3><table aria-labelledby="lunch-heading" class="lunch-options"><thead><tr><th scope="col">餐厅名</th><th scope="col">地点</th><th scope="col">推荐菜</th><th scope="col">参考价</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.rwsentosa.com/-/jssmedia/project/play/universal-studios-singapore/dining/menu/fossil-fuels/fossils_menu.pdf?hash=B8F9F7776E0570BD85C8A350FE4635F1&amp;rev=14d5467458a7424b995660dc1bb54e6f&amp;sc_lang=en" rel="noopener noreferrer" target="_blank">Fossil Fuels</a></th><td>失落的世界</td><td>侏罗纪热狗</td><td>9 英寸 S$20（含软饮）／18 英寸四口味 S$32</td></tr><tr><th scope="row"><a href="https://www.tripadvisor.com.sg/Restaurant_Review-g294264-d3856005-Reviews-Discovery_Food_Court-Sentosa_Island_Singapore.html" rel="noopener noreferrer" target="_blank">Discovery Food Court</a></th><td>失落的世界</td><td>酱油鸡饭、海鲜叻沙</td><td>鸡饭 S$18.50／叻沙 S$20</td></tr><tr><th scope="row"><a href="https://tiffycooks.com/universal-studios-singapore-taste-test/" rel="noopener noreferrer" target="_blank">Oasis Spice Café</a></th><td>古埃及</td><td>黄油鸡香饭、素香饭</td><td>约 S$16／份</td></tr><tr><th scope="row"><a href="https://www.rwsentosa.com/-/jssmedia/project/non-gaming/rwsentosa/attractions/universal-studios-singapore/dining/menu/goldilock/gfc-menu.pdf?hash=9FD015856FF5E7994B7C6388A338ABD8&amp;rev=6eabe32f71074d6d87d25c817449fc35&amp;sc_lang=en" rel="noopener noreferrer" target="_blank">Goldilocks Fried Chicken</a></th><td>遥远王国</td><td>炸鸡双人套餐</td><td>S$35／份，四人两份 S$70</td></tr><tr><th scope="row"><a href="https://vivocitysentosa.com/shop/friar-s-good-food" rel="noopener noreferrer" target="_blank">Friar’s Good Food</a></th><td>遥远王国</td><td>卷饼、咸口三明治</td><td>卷饼约 S$15（第三方参考）</td></tr><tr><th scope="row"><a href="https://www.rwsentosa.com/-/jssmedia/project/play/universal-studios-singapore/dining/super-hungry-food-stand-menu.pdf?hash=D9AC7FCC6B3A27214D083756690F4C6A&amp;rev=765d5bd78e924a9eba9ae5c24f25e3ae&amp;sc_lang=en" rel="noopener noreferrer" target="_blank">Super Hungry Food Stand</a></th><td>小黄人乐园</td><td>日式咖喱炸鸡饭、辣椒蟹小黄人馒头</td><td>炸鸡饭 S$21／馒头 S$12</td></tr></tbody></table></div></li><li class="slot" id="park-far"><p class="time">13:20–14:40</p><div><h3>遥远王国</h3><dl class="project-list"><div class="project-row"><dt>史瑞克 4D</dt><dd>城堡剧场的 4D 短片，座椅随剧情晃动。</dd></div><div class="project-row"><dt>穿靴子的猫 <span class="thrill-badge thrill-medium">中等刺激</span></dt><dd>家庭型户外过山车，有起伏和转弯。朋友可选。</dd></div><div class="project-row"><dt>小龙飞行学校 <span class="thrill-badge thrill-medium">中等刺激</span></dt><dd>小型户外过山车，有连续转弯和起伏。朋友可选。</dd></div><div class="project-row"><dt>靴猫传奇</dt><dd>穿靴子的猫挑战第九条命的舞台演出。</dd></div><div class="project-row"><dt>魔法药水商店</dt><dd>史瑞克主题商店，可自由逛拍。</dd></div><div class="project-row"><dt>魔法转轮 <span class="thrill-badge backup-badge">备选</span></dt><dd>魔法药水商店里的迷你室内摩天轮。</dd></div></dl></div></li><li class="slot" id="park-minion"><p class="time">14:40–16:05</p><div><h3>小黄人乐园</h3><dl class="project-list"><div class="project-row"><dt>小黄人闹翻天 <span class="thrill-badge thrill-motion">动感易晕</span></dt><dd>格鲁实验室主题的室内动感模拟项目。怕晃可向工作人员询问固定座位。</dd></div><div class="project-row"><dt>Buggie Boogie</dt><dd>配小黄人混音的主题旋转木马。</dd></div><div class="project-row"><dt>Silly Swirly</dt><dd>座舱缓慢升高并旋转，可俯瞰园区。</dd></div><div class="project-row"><dt>小黄人欢乐舞会</dt><dd>小黄人街头表演，按当天场次观看。</dd></div><div class="project-row"><dt>格鲁一家合影</dt><dd>角色见面拍照，按当天场次安排。</dd></div><div class="project-row"><dt>小黄人芝士挞</dt><dd>主题甜点，S$7。</dd></div></dl></div></li><li class="slot" id="park-ny"><p class="time">16:05–16:45</p><div><h3>纽约区</h3><dl class="project-list"><div class="project-row"><dt>灯光，摄影，开拍！</dt><dd>室内电影特效体验，展示暴风雨和火焰效果。</dd></div><div class="project-row"><dt>芝麻街太空追逐</dt><dd>芝麻街主题室内小车，节奏轻松。</dd></div><div class="project-row"><dt>救援大冒险 Ready, Set, Rescue! <span class="thrill-badge backup-badge">备选</span></dt><dd>主题攀岩，开放时可在现场另购票。</dd></div></dl><p class="project-note">本时段按排队情况安排 1–2 项。</p></div></li><li class="slot" id="park-exit"><p class="time">16:45–17:00</p><div><h3>好莱坞 → 出园</h3><dl class="project-list"><div class="project-row"><dt>Mel’s Mixtape <span class="thrill-badge backup-badge">备选</span></dt><dd>好莱坞街头歌唱表演，按当天场次观看。</dd></div><div class="project-row"><dt>纪念品</dt><dd>好莱坞沿街商店，购物时间约 15 分钟。</dd></div><div class="project-row"><dt>环球地球合照</dt><dd>17:00 出园，在入口外拍四人合照。</dd></div></dl></div></li></ol>
+</div><div class="card original-uss-section uss-panel" hidden="hidden" id="uss-notes">
+<div class="section-heading"><h2 id="notes-heading">注意事项与备选</h2></div>
+<ul class="note-list">
+<li><strong>环球生日徽章</strong>
+<p>寿星 1 月 19 日生日，<strong>18 日入园后到闸机左侧的 Guest Services</strong>，说明隔天生日，问能否领生日徽章或小礼物。带一份有照片和出生日期的证件，方便现场核验。</p>
+<p>园方官网列有半年卡生日月礼遇。普通一日票能领什么，以当天工作人员答复和供应为准。</p>
+<div class="inline-links">
+<a class="chip" href="https://www.tripadvisor.com/FAQ_Answers-g294264-d2439664-t6649531-Hi_Can_I_know_is_there_any_birthday_benefits_if.html" rel="noopener noreferrer" target="_blank">园方以往答复 <span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.rwsentosa.com/en/play/universal-studios-singapore/season-pass" rel="noopener noreferrer" target="_blank">半年卡礼遇 <span aria-hidden="true">↗</span></a>
+</div>
+</li>
+<li><strong>环球优速通</strong>
+<p>优速通需在门票之外加购，选 <strong>2027 年 1 月 18 日</strong>，每人各用自己的票。<strong>Express 3（S$60 起）</strong>可任选 3 个适用项目，各走 1 次优先通道。<strong>Express（S$80 起）</strong>在各适用项目可走 1 次。两种票都可在开园后前 2 小时走专用入园通道。实价看选定日期。</p>
+<p>天幕飞行、寻宝奇兵、魔法转轮、救援大冒险和双轨过山车第一排不适用。四人可按各自想玩的项目决定。已买门票，可在 Guest Services 问能否单独加购，按当天库存。</p>
+<div class="inline-links">
+<a class="chip" href="https://www.rwsentosa.com/en/play/universal-studios-singapore/universal-express/" rel="noopener noreferrer" target="_blank">官方优速通 <span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.rwsentosa.com/en/play/ticketing-terms-and-conditions" rel="noopener noreferrer" target="_blank">使用条款 <span aria-hidden="true">↗</span></a>
+</div>
+</li>
+<li><strong>巴拉湾备选</strong><p>18:20 前吃完，可从海滩站先走去巴拉湾沙滩拍照，再折回西乐索。想走吊桥要放到晚饭前，小岛 18:00 停止入场。</p></li><li><strong>雨天备选</strong><p>园内补史瑞克 4D、小黄人闹翻天和纽约区室内项目。傍晚遇雷雨，去 WEAVE 等位吃饭，之后视天气决定是否去海滩和心之音。</p></li><li><strong>入园</strong><p>先用官方 Universal Studios Singapore App 查开园时间、实时排队和演出场次。侏罗纪漂流、Donkey LIVE、潘太及斯剧院按 1 月 18 日的计划停运安排；水世界怕湿就坐靠后。</p></li><li><strong>四人分头玩</strong><p>朋友玩双轨或木乃伊时，手机和包按项目要求寄存，或交同行人保管。提前约好项目出口和最晚碰头时间。</p></li><li><strong>票和饮食</strong><p>普通一日票出园后无法再次入场，外带食物和饮料受园方限制。早餐入园前吃，带空水瓶找园内饮水点。</p></li><li><strong>回程</strong><p>20:10 左右从英比奥出岛。到百胜较早可以回皇后酒店放东西，过了 21:05 就直接去酒吧。</p></li></ul>
+</div><div class="card original-uss-section uss-panel" hidden="hidden" id="uss-checklist">
+<div class="section-heading"><h2 id="prep-heading">准备清单</h2><p aria-live="polite" class="hint" id="check-progress">0 / 10 已完成</p></div>
+<div class="checklist"><label class="check"><input id="prep-passport" type="checkbox"/><span>每人带好护照原件</span></label><label class="check"><input id="prep-1" type="checkbox"/><span>四张环球门票二维码各自截图</span></label><label class="check"><input id="prep-2" type="checkbox"/><span>群里发皇后酒店、马锦记和酒吧的英文地址，附酒吧预约截图</span></label><label class="check"><input id="prep-3" type="checkbox"/><span>前一晚确认环球开园时间、酒吧着装和证件要求</span></label><label class="check"><input id="prep-4" type="checkbox"/><span>下载官方环球 App、地图和 Grab</span></label><label class="check"><input id="prep-5" type="checkbox"/><span>每人备地铁支付卡或手机钱包，进出站刷同一张卡或同一设备</span></label><label class="check"><input id="prep-6" type="checkbox"/><span>四人分带 1–2 个充电宝和充电线</span></label><label class="check"><input id="prep-7" type="checkbox"/><span>舒适的鞋、透气衣服、轻便小包</span></label><label class="check"><input id="prep-8" type="checkbox"/><span>防晒霜、折叠伞或薄雨衣、空水瓶、纸巾湿巾</span></label><label class="check"><input id="prep-9" type="checkbox"/><span>拍海滩照片可备小毛巾和装湿物的袋子</span></label></div>
+<div class="inline-links">
+<a class="chip" href="https://apps.apple.com/app/universal-studios-singapore/id1462742095" rel="noopener noreferrer" target="_blank">官方环球 App · iPhone <span aria-hidden="true">↗</span></a><a class="chip" href="https://play.google.com/store/apps/details?id=com.rwsentosa.UniversalSG" rel="noopener noreferrer" target="_blank">官方环球 App · Android <span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.rwsentosa.com/en/play/universal-studios-singapore/attraction-closure" rel="noopener noreferrer" target="_blank">园方停运公告 <span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://www.rwsentosa.com/en/shops-and-services/weave/fire-and-clay" rel="noopener noreferrer" target="_blank">马锦记店铺信息 <span aria-hidden="true">↗</span></a>
+<a class="chip" href="https://sensoryscape.sentosa.com.sg/en/getting-here.html" rel="noopener noreferrer" target="_blank">心之音开放时间 <span aria-hidden="true">↗</span></a>
+</div>
+</div></section>
+<section class="tab" id="money">
+  <div class="card">
+    <div class="book-head">
+      <h2>四人旅行记账</h2>
+      <button type="button" id="syncNow">刷新账本</button>
+    </div>
+    <p id="bookStatus" role="status">正在读取共享账本…</p>
+    <div class="grid">
+      <div class="mini">总支出（人民币）<strong id="total">—</strong></div>
+      <div class="mini">四人人均支出<strong id="avg">—</strong></div>
+    </div>
+    <p class="book-hint">拿到链接的人都能查看、添加、修改和删除记录。请勿填写证件号或银行卡号。</p>
   </div>
-
-  <div class="loading-error" id="loading-error" hidden>
-    <strong>行程暂时无法载入</strong>
-    <span>请确认 trip-data.json 已通过生成校验，并与网页位于同一目录。</span>
+  <form class="card" id="billForm">
+    <h3 id="billTitle">记一笔</h3>
+    <fieldset id="billFields" class="form">
+      <label class="wide">消费项目<input id="what" placeholder="晚餐、打车、门票等" maxlength="80" required autocomplete="off"></label>
+      <label>金额<input id="amount" min="0.01" max="999999.99" placeholder="0.00" step="0.01" type="number" inputmode="decimal" required></label>
+      <label>币种<select id="currency"><option value="SGD">新元 SGD</option><option value="CNY">人民币 CNY</option></select></label>
+      <label>类别<select id="category"><option>餐饮</option><option>交通</option><option>门票</option><option>购物</option><option>住宿</option><option>其他</option></select></label>
+      <label>日期<select id="day"><option>1月16日</option><option>1月17日</option><option>1月18日</option><option>1月19日</option></select></label>
+      <div class="wide" id="bookFX">
+        <label for="rate">1 新元折合</label>
+        <input id="rate" type="number" inputmode="decimal" step=".0001" min=".0001" max="1000" value="5.30" required>
+        <span>元人民币</span>
+        <span class="book-hint">汇率可修改，只影响这一笔。</span>
+      </div>
+      <fieldset class="wide"><legend>谁付的钱？<span class="book-hint">多选时平摊垫付额</span></legend><div class="people" id="payers"></div></fieldset>
+      <fieldset class="wide"><legend>谁来分摊？<span class="book-hint">默认四人均摊</span></legend><div class="people" id="participants"></div></fieldset>
+      <div class="wide book-head">
+        <button type="submit" id="saveBill" class="add" disabled>添加消费</button>
+        <button type="button" id="cancelEdit" hidden>取消修改</button>
+      </div>
+    </fieldset>
+    <div id="bookMessage" role="status"></div>
+  </form>
+  <div class="card">
+    <div class="book-head"><h3>消费明细 <span id="billCount"></span></h3><button id="bookCsv" type="button" disabled>导出 CSV</button></div>
+    <div id="list">正在读取…</div>
   </div>
-</body>
-</html>
+  <div class="card">
+    <h3>四人结算</h3>
+    <div id="settlement">正在计算…</div>
+    <div id="transfers"></div>
+  </div>
+</section>
+<section class="tab" id="tips"><div class="card"><h2>出行须知</h2><p class="muted">在每日行程中点开「景点介绍与注意事项」，可查看各站的亮点和游玩提醒。</p></div><div class="card"><h3>新加坡本地规则</h3><div class="item">地铁进出站、巴士上下车都要刷卡；同一张卡或同一设备进出站，避免漏刷。</div><div class="item">地铁站和车厢内禁止饮食，违规最高可罚S$500。</div><div class="item">普通口香糖不要带入境，获批准的医用及牙科口香糖除外。</div><div class="item">榴莲不要带上地铁，不少酒店也禁止带入客房。</div><div class="item">接驳巴士别默认收现金；M2不收现金，准备EZ-Link或支持非接触支付的银行卡。</div></div></section>
+<footer>许愿坡县大太阳 · 新加坡 · 2027年1月16日—19日<br/>营业时间、票价与现场安排以官方最新信息为准。</footer></main>
+<script>
+;(() => {
+ const byId = id => document.getElementById(id);
+ const today = new Date(Date.now()+8*3600000).toISOString().slice(0,10);
+ let day = /^2027-01-1[6-9]$/.test(today) ? 'day'+today.slice(-2) : 'day16';
+ const mainNav=[...document.querySelectorAll('nav button')];
+ function update() {
+   const frag=location.hash.slice(1);
+   if (/^day1[6-9]$/.test(frag)) day=frag;
+   const tab=['money','tips','uss'].includes(frag) ? frag:'days';
+   const set=(b,isOn)=>{b.classList.toggle('on',isOn);b.setAttribute('aria-pressed',String(isOn))};
+   mainNav.forEach(b=>set(b,b.dataset.id===tab));
+   document.querySelectorAll('main > .tab').forEach(x=>x.classList.toggle('on',x.id===tab));
+   byId('daySubnav').style.display=tab==='days'?'flex':'none';
+   document.querySelectorAll('#daySubnav button').forEach(b=>set(b,b.dataset.day===day));
+   document.querySelectorAll('.daycard').forEach(x=>x.hidden=x.id!==day);
+ }
+ function go(id) {
+   if(location.hash!=='#'+id) history.pushState(null,'','#'+id);
+   update(); window.scrollTo(0,0);
+ }
+ mainNav.forEach(b=>b.onclick=()=>go(b.dataset.id==='days'?day:b.dataset.id));
+ document.querySelectorAll('#daySubnav button').forEach(b=>b.onclick=()=>go(b.dataset.day));
+ byId('parkGo').onclick=()=>go('uss');
+ window.addEventListener('popstate',update);
+ window.addEventListener('hashchange',update);
+ update();
+})();
+
+;(() => {
+  'use strict';
+  const url = '/api/trip/xuyuanpoxian-dayang-20270116';
+  const names = {'person-chenchen':'沉沉','person-lilin':'李琳','person-xiaoliu':'小刘','person-luluzi':'璐璐子'};
+  const ids = Object.keys(names);
+  const $ = id => document.getElementById(id);
+  const money = v => '¥' + (v / 100).toFixed(2);
+  const people = list => list.map(id => names[id]).join('、');
+  const el = (tag, value, cls) => {
+    const node = document.createElement(tag);
+    if (value != null) node.textContent = value;
+    if (cls) node.className = cls;
+    return node;
+  };
+  const hint = value => el('div',value,'book-hint');
+  const button = (label,fn) => {
+    const b = el('button',label);
+    b.type = 'button';
+    b.addEventListener('click',fn);
+    return b;
+  };
+  const show = (id,msg,error=false) => {
+    $(id).textContent=msg;
+    $(id).classList.toggle('book-error',error);
+  };
+  const status = (msg,error) => show('bookStatus',msg,error);
+  const message = (msg,error) => show('bookMessage',msg,error);
+  let epoch=0, bills=[], lastSnapshot='', edit=null, ready=false, busy=false, loading=false, pending=null;
+  for (const group of ['payers','participants']) {
+    for (const id of ids) {
+      const box=el('input'), label=el('label');
+      box.type='checkbox'; box.value=id; box.defaultChecked=group==='participants';
+      label.append(box,names[id]); $(group).append(label);
+    }
+  }
+  const selected = group => [...$(group).querySelectorAll('input:checked')].map(box=>box.value);
+  function select(group,values){
+    $(group).querySelectorAll('input').forEach(box=>box.checked=values.includes(box.value));
+  }
+  function syncCurrency(){
+    const hide=$('currency').value==='CNY';
+    $('bookFX').hidden=hide;
+    $('rate').disabled=hide;
+  }
+  $('currency').addEventListener('change', syncCurrency);
+  function toggle(){
+    $('syncNow').disabled=loading||busy;
+    $('billFields').disabled=busy;
+    $('saveBill').disabled=busy||!ready;
+    $('saveBill').textContent=busy?'正在同步…':edit?'保存修改':'添加消费';
+    $('bookCsv').disabled=!bills.length||busy;
+    $('list').querySelectorAll('button').forEach(b=>b.disabled=busy||!ready);
+  }
+  function reset(){
+    edit=null;
+    $('billForm').reset();
+    const now = new Date(Date.now()+8*3600000);
+    if(now.getUTCFullYear()===2027&&now.getUTCMonth()===0&&now.getUTCDate()>=16&&now.getUTCDate()<=19) {
+      $('day').selectedIndex=now.getUTCDate()-16;
+    }
+    $('billTitle').textContent='记一笔';
+    $('cancelEdit').hidden=true;
+    syncCurrency(); toggle(); message('');
+  }
+  $('cancelEdit').onclick=reset;
+  function startEdit(bill){
+    if (busy||!ready) return;
+    edit=bill;
+    $('what').value=bill.note;
+    $('amount').value=(bill.originalAmountCents/100).toFixed(2);
+    for (const key of ['currency','category','day']) $(key).value=bill[key];
+    $('rate').value=bill.currency==='SGD'?bill.rate:'5.30';
+    select('payers',bill.payerIds);
+    select('participants',bill.participantIds);
+    $('billTitle').textContent='修改消费';
+    $('cancelEdit').hidden=false;
+    message(''); syncCurrency(); toggle();
+    $('billForm').scrollIntoView({block:'start'});
+    $('what').focus({preventScroll:true});
+  }
+  function renderRow(bill) {
+    const row=el('div',null,'exp'), detail=el('div'), right=el('div');
+    detail.append(el('b',bill.note),hint(bill.day+' · '+bill.category),
+      hint('付款人　'+people(bill.payerIds)),hint('分摊人　'+people(bill.participantIds)));
+    right.append(el('b',money(bill.baseAmountCents)));
+    if(bill.currency==='SGD') right.append(hint('S$'+(bill.originalAmountCents/100).toFixed(2)+' × '+bill.rate));
+    const actions=el('div');
+    function normal(){
+      actions.replaceChildren(button('修改',()=>startEdit(bill)),button('删除',()=>{
+        const confirm=button('确认删除',()=>save({op:'delete',collection:'bills',id:bill.id,expectedUpdatedAt:bill.updatedAt}));
+        confirm.className='book-confirm';
+        actions.replaceChildren(confirm,button('取消',normal));
+      }));
+    }
+    normal(); right.append(actions); row.append(detail,right);
+    return row;
+  }
+  // Allocate spare cents in stable member order on both sides of each bill.
+  function settle() {
+    const paid=Object.fromEntries(ids.map(id=>[id,0])), share={...paid};
+    const split=(map,list,cents)=>list.forEach((id,i)=>map[id]+=Math.floor(cents/list.length)+(i<cents%list.length?1:0));
+    for(const bill of bills) {
+      split(paid,bill.payerIds,bill.baseAmountCents);
+      split(share,bill.participantIds,bill.baseAmountCents);
+    }
+    const balances=ids.map(id=>paid[id]-share[id]);
+    $('settlement').replaceChildren(...ids.map((id,i)=>{
+      const row=el('div',null,'exp'), l=el('div'), balance=balances[i];
+      l.append(el('b',names[id]),hint('垫付 '+money(paid[id])+' · 应摊 '+money(share[id])));
+      row.append(l,el('b',balance===0?'已平衡':(balance>0?'应收 ':'应付 ')+money(Math.abs(balance)),balance<0?'book-owe':'book-receive'));
+      return row;
+    }));
+    // Search all matches for four people and retain a shortest transfer plan.
+    let best=null;
+    function search(plan){
+      if(best&&plan.length>=best.length) return;
+      const from=balances.findIndex(n=>n<0);
+      if(from<0){best=plan;return;}
+      balances.forEach((v,to)=>{
+        if(v<=0) return;
+        const amount=Math.min(v,-balances[from]);
+        balances[from]+=amount; balances[to]-=amount;
+        search([...plan,names[ids[from]]+' 转给 '+names[ids[to]]+' '+money(amount)]);
+        balances[from]-=amount; balances[to]+=amount;
+      });
+    }
+    search([]);
+    $('transfers').replaceChildren(el('b',best.length?'建议转账':'无需转账'),...best.map(t=>el('p',t)));
+  }
+  function render(){
+    const total=bills.reduce((sum,b)=>sum+b.baseAmountCents,0);
+    $('total').textContent=money(total);
+    $('avg').textContent=money(Math.round(total/ids.length));
+    $('billCount').textContent=bills.length+' 笔';
+    $('list').replaceChildren(...bills.map(renderRow));
+    if(bills.length) settle();
+    else {
+      $('list').replaceChildren(hint('还没有消费记录。'));
+      $('settlement').replaceChildren(hint('记下第一笔后，这里会显示每个人应收或应付的金额。'));
+      $('transfers').replaceChildren();
+    }
+  }
+  async function request(change){
+    const controller = new AbortController(), timer=setTimeout(()=>controller.abort(),14000);
+    try {
+      const res=await fetch(url,{cache:'no-store',signal:controller.signal,...(change?{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes:[change]})
+      }:{})});
+      const data=await res.json();
+      if(!res.ok) throw Object.assign(new Error(data.error || '共享账本请求失败'),{status:res.status});
+      if(!Array.isArray(data.bills)) throw new Error('数据格式异常');
+      return data.bills;
+    } finally {clearTimeout(timer);}
+  }
+  function apply(snapshot){
+    const fingerprint=JSON.stringify(snapshot);
+    if(fingerprint!==lastSnapshot) {
+      bills=snapshot;
+      render();
+      lastSnapshot=fingerprint;
+    }
+    ready=true;
+    const time=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
+    status('共享账本已同步 · '+time);
+    if(edit&&!bills.some(b=>b.id===edit.id&&b.updatedAt===edit.updatedAt)){
+      message('这笔消费已被其他人修改或删除。请取消修改，查看最新明细。',true);
+    }
+  }
+  async function refresh(){
+    if(loading||busy) return;
+    const requestEpoch=epoch;
+    loading=true; toggle();
+    try{
+      const snapshot=await request();
+      if(busy||requestEpoch!==epoch) return;
+      apply(snapshot);
+      if(pending){
+        const attempted=pending;
+        pending=null;
+        const saved=bills.find(b=>b.id===attempted.id);
+        if(attempted.op==='delete'?!saved:saved&&saved.updatedAt!==attempted.expectedUpdatedAt) {
+          if(attempted.op!=='delete'||edit?.id===attempted.id) reset();
+          message('账本已更新，请核对消费明细。');
+        }else message('上次操作未确认，请核对明细后重试。',true);
+      }
+    }catch{
+      if(!busy&&requestEpoch===epoch){
+        ready=false;
+        status('暂时无法同步，请检查网络并刷新账本。',true);
+        if(!lastSnapshot){
+          $('list').textContent='等待读取共享账本。';
+          $('settlement').textContent='读取账本后自动结算。';
+        }
+      }
+    }finally{loading=false;toggle();if(requestEpoch!==epoch&&!busy&&!ready) refresh();}
+  }
+  async function save(change){
+    if(busy||!ready) return;
+    epoch++; busy=true; toggle(); message('正在同步到共享账本…');
+    try{
+      const snapshot=await request(change);
+      if(change.op!=='delete'||edit?.id===change.id) reset();
+      apply(snapshot);
+      const msg=change.op==='delete'?'已删除这笔消费。':'已保存到共享账本。';
+      message(msg); status(msg);
+    }catch(e){
+      if(e.status===409){
+        message('其他人刚刚改过这笔消费。请查看最新明细后再修改。',true);
+        status('记录有变动，正在重新读取。',true);
+        ready=false;
+      }else if(e.status>=400&&e.status<500){
+        message(e.message,true); status(e.message,true);
+      }else{
+        pending=change;
+        ready=false;
+        status('同步中断，请刷新账本核对明细。',true);
+        message('还不能确认是否保存成功，请先刷新账本。',true);
+      }
+    }finally{
+      busy=false; toggle();
+      if(!ready) refresh();
+    }
+  }
+  $('billForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    const note=$('what').value.trim(), currency=$('currency').value;
+    const payerIds=selected('payers'), participantIds=selected('participants');
+    if(!note||!payerIds.length||!participantIds.length){
+      message('请填写消费项目，并至少各选一位付款人和分摊人。',true); return;
+    }
+    const value={note,originalAmountCents:Math.round(Number($('amount').value)*100),currency,
+      rate:currency==='CNY'?1:Number($('rate').value),category:$('category').value,day:$('day').value,payerIds,participantIds};
+    save({op:'upsert',collection:'bills',id:edit?.id||crypto.randomUUID(),expectedUpdatedAt:edit?.updatedAt||null,value});
+  });
+  $('bookCsv').onclick=()=>{
+    const rows=[['日期','类别','消费项目','金额','币种','汇率','人民币折算','付款人','分摊人'],
+      ...bills.map(b=>[b.day,b.category,b.note,(b.originalAmountCents/100).toFixed(2),b.currency,b.rate,
+        (b.baseAmountCents/100).toFixed(2),people(b.payerIds),people(b.participantIds)])];
+    const quote=value=>{
+      let s=String(value).replace(/[\r\n\t]/g,' ');
+      if(/^\s*[=+@\-＝＋＠－]/.test(s)) s="'"+s;
+      return '"'+s.replaceAll('"','""')+'"';
+    };
+    const blob=new Blob(['\ufeff'+rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const link=el('a');
+    link.href=URL.createObjectURL(blob); link.download='许愿坡县大太阳-旅行记账.csv';
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+  };
+  reset();
+  $('syncNow').onclick=refresh;
+  function poll(){if(!document.hidden&&$('money').classList.contains('on')) refresh();}
+  new MutationObserver(poll).observe($('money'),{attributes:true,attributeFilter:['class']});
+  document.addEventListener('visibilitychange',poll);
+  window.addEventListener('online',poll);
+  window.addEventListener('pageshow',poll);
+  setInterval(poll,6000);
+  poll();
+})();
+
+</script><script>
+document.querySelectorAll('[data-uss-tab]').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  document.querySelectorAll('[data-uss-tab]').forEach(b=>{
+   b.classList.remove('active');b.setAttribute('aria-selected','false');
+  });
+  document.querySelectorAll('#uss .uss-panel').forEach(p=>p.hidden=true);
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  const panel=document.getElementById(btn.dataset.ussTab);
+  if(panel) panel.hidden=false;
+  window.scrollTo(0,document.querySelector("header").offsetHeight);
+ });
+});
+</script></body></html>
